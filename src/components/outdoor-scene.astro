@@ -1,0 +1,94 @@
+---
+import {
+ OUTDOOR_DRAW_DURATION, OUTDOOR_DRAW_EASING, OUTDOOR_MOUNTAIN_DELAY, OUTDOOR_BIKE_FRAME_DELAY, OUTDOOR_BIKE_WHEEL_DELAY,
+	OUTDOOR_BIKE,
+	OUTDOOR_CONTOURS,
+	OUTDOOR_MOUNTAIN_DETAILS,
+	OUTDOOR_MOUNTAIN_RIDGE,
+	OUTDOOR_SCENE_VIEWBOX,
+	OUTDOOR_TRAIL_MARKER,
+	OUTDOOR_TRAIL_PATH,
+} from '../data/outdoor-art';
+---
+
+<figure class="personal-trail" style={`--art-duration:${OUTDOOR_DRAW_DURATION};--art-easing:${OUTDOOR_DRAW_EASING};--ridge-delay:${OUTDOOR_MOUNTAIN_DELAY};--frame-delay:${OUTDOOR_BIKE_FRAME_DELAY};--wheel-delay:${OUTDOOR_BIKE_WHEEL_DELAY}`}>
+	<svg viewBox={OUTDOOR_SCENE_VIEWBOX} fill="none" aria-hidden="true">
+		<g class="trail-contours" stroke="currentColor">
+			{OUTDOOR_CONTOURS.map((d) => <path d={d} pathLength="1" />)}
+		</g>
+		<g class="trail-mountains" transform="translate(16 48) scale(1.7)" stroke="currentColor">
+			<path class="trail-ridge" d={OUTDOOR_MOUNTAIN_RIDGE} pathLength="1" />
+			{OUTDOOR_MOUNTAIN_DETAILS.map((d) => <path class="trail-ridge-detail" d={d} pathLength="1" />)}
+		</g>
+		<path
+			class="personal-trail-path"
+			pathLength="1"
+			d={OUTDOOR_TRAIL_PATH}
+			stroke="currentColor"
+			stroke-linecap="round"
+		/>
+		<circle
+			class="personal-trail-marker"
+			cx={OUTDOOR_TRAIL_MARKER.cx}
+			cy={OUTDOOR_TRAIL_MARKER.cy}
+			r={OUTDOOR_TRAIL_MARKER.r}
+			fill="currentColor"
+		/>
+		<g
+			class="trail-bike"
+			transform="translate(76 267) scale(1.45)"
+			stroke="currentColor"
+			stroke-width="1.8"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+		>
+			<g class="trail-bike-frame">
+				<path d={OUTDOOR_BIKE.frame} pathLength="1" />
+				<path d={OUTDOOR_BIKE.seatPost} pathLength="1" />
+				<path d={OUTDOOR_BIKE.saddle} pathLength="1" />
+				<path d={OUTDOOR_BIKE.crank} pathLength="1" />
+				<path d={OUTDOOR_BIKE.handlebar} pathLength="1" />
+			</g>
+			<g class="trail-bike-wheels">
+				<circle cx={OUTDOOR_BIKE.rearWheel.cx} cy={OUTDOOR_BIKE.rearWheel.cy} r={OUTDOOR_BIKE.rearWheel.r} pathLength="1" />
+				<circle cx={OUTDOOR_BIKE.frontWheel.cx} cy={OUTDOOR_BIKE.frontWheel.cy} r={OUTDOOR_BIKE.frontWheel.r} pathLength="1" />
+			</g>
+		</g>
+	</svg>
+	<figcaption>
+		<span class="eyebrow">My happy place</span>
+		<p>Out on my bike,<br /><em>most days.</em></p>
+	</figcaption>
+</figure>
+
+<style>
+ .trail-mountains { stroke-width: 0.85; stroke-linejoin: round; }
+ .trail-contours { opacity: 0.13; stroke-width: 0.65; }
+ svg path, svg circle { stroke-dasharray: 1; stroke-dashoffset: 0; }
+ .personal-trail-path { stroke-width: 1.75; }
+ .personal-trail-marker { filter: drop-shadow(0 0 4px currentColor); transform-box: fill-box; transform-origin: center; }
+	@media (prefers-reduced-motion: no-preference) {
+		.is-scroll-visible .trail-mountains path,
+		.is-scroll-visible .trail-bike path,
+		.is-scroll-visible .trail-bike circle {
+			animation: outdoor-trace var(--art-duration) var(--art-easing) both;
+		}
+		.is-scroll-visible .trail-ridge-detail {
+			animation-delay: var(--ridge-delay);
+		}
+		.is-scroll-visible .trail-bike-frame path {
+			animation-delay: var(--frame-delay);
+		}
+		.is-scroll-visible .trail-bike-wheels circle {
+			animation-delay: var(--wheel-delay);
+		}
+		.is-scroll-visible .personal-trail-path {
+			animation: outdoor-trace var(--art-duration) var(--wheel-delay) var(--art-easing) both;
+		}
+		.is-scroll-visible .personal-trail-marker {
+			animation: outdoor-marker-pop 0.35s calc(var(--wheel-delay) + var(--art-duration) * 0.6) var(--art-easing) both;
+		}
+	}
+ @keyframes outdoor-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+ @keyframes outdoor-marker-pop { from { opacity: 0; transform: scale(0); } 70% { opacity: 1; transform: scale(1.35); } to { opacity: 1; transform: scale(1); } }
+</style>

@@ -1,0 +1,78 @@
+---
+import { fetchGitHubContributions } from '../utils/github-contributions';
+
+interface Props {
+	username?: string;
+}
+
+const { username = 'eamodio' } = Astro.props;
+const data = await fetchGitHubContributions(username);
+
+const cellSize = 11;
+const cellGap = 3;
+const step = cellSize + cellGap;
+const topOffset = 18;
+const svgWidth = data ? data.weeks.length * step - cellGap : 0;
+const svgHeight = topOffset + 7 * step - cellGap;
+const profileUrl = `https://github.com/${encodeURIComponent(username)}`;
+const mergedPrsUrl = `https://github.com/pulls?q=author%3A${encodeURIComponent(username)}+is%3Amerged+is%3Apublic`;
+const heading = data ? data.totalLabel : 'GitHub activity';
+---
+
+<div class="github-activity">
+	<div class="github-activity__header">
+		<span class="archive-kind mono">{heading}</span>
+		<ul class="github-activity__links" aria-label="GitHub links">
+			<li>
+				<a class="text-link" href={profileUrl} target="_blank" rel="noopener noreferrer">View profile on GitHub</a>
+			</li>
+			<li>
+				<a class="text-link" href={mergedPrsUrl} target="_blank" rel="noopener noreferrer">Merged public PRs</a>
+			</li>
+		</ul>
+	</div>
+	{
+		data && (
+			<>
+				<div class="github-activity__graph" tabindex="0">
+					<svg
+						role="img"
+						aria-label={`${data.totalLabel} on GitHub`}
+						viewBox={`0 0 ${svgWidth} ${svgHeight}`}
+						width={svgWidth}
+						height={svgHeight}
+					>
+						{data.months.map(month => (
+							<text class="gh-month" x={month.weekIndex * step} y="11">
+								{month.label}
+							</text>
+						))}
+						{data.weeks.map((week, weekIndex) =>
+							week.map((day, dayIndex) =>
+								day ? (
+									<rect
+										class={`gh-cell gh-cell--${day.level}`}
+										x={weekIndex * step}
+										y={topOffset + dayIndex * step}
+										width={cellSize}
+										height={cellSize}
+										rx="2"
+									/>
+								) : null,
+							),
+						)}
+					</svg>
+				</div>
+				<div class="github-activity__legend" aria-hidden="true">
+					<span>Less</span>
+					<span class="gh-swatch gh-cell--0" />
+					<span class="gh-swatch gh-cell--1" />
+					<span class="gh-swatch gh-cell--2" />
+					<span class="gh-swatch gh-cell--3" />
+					<span class="gh-swatch gh-cell--4" />
+					<span>More</span>
+				</div>
+			</>
+		)
+	}
+</div>

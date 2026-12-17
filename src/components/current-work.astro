@@ -1,0 +1,160 @@
+---
+import { getEntry, render } from 'astro:content';
+import { shippedProducts } from '../data/history';
+
+const holidayPost = await getEntry('blog', 'the-holiday-break-that-changed-how-i-build');
+if (!holidayPost) {
+  throw new Error('Missing blog entry: the-holiday-break-that-changed-how-i-build');
+}
+const { Content: HolidayStory } = await render(holidayPost);
+---
+
+<article id="gitkraken" class="current-work">
+  <header class="current-work-heading">
+    <div>
+		<p class="current-work-lede lede">Agents write code really fast. <em>They don’t solve the problem.</em></p>
+    </div>
+    <div class="prose">
+		<p>As CTO, I set technical and product direction across GitKraken’s suite and engineering org, staying close enough to the code to make good architecture calls without bottlenecking the people doing the work. I remained a hands-on lead contributor to GitLens and Kepler, designing and shipping Agent Tools across the suite and building prototypes that grew into MCP and other products.</p>
+		<p>Over the 2025 holiday break, working with parallel agents changed what I thought one person could take on: extracting nine years of GitLens’ core into shared packages for what became Kepler, then rebuilding our Commit Graph from scratch. The full story is below.</p>
+    </div>
+  </header>
+  <details id="agentic-story" class="story-disclosure">
+    <summary>
+      <span class="story-disclosure__heading">
+        <span class="story-disclosure__eyebrow mono">Full story · 2 min read</span>
+        <span class="story-disclosure__title">The holiday break that changed how I build</span>
+      </span>
+      <span class="story-disclosure__toggle" aria-hidden="true">
+        <svg viewBox="0 0 16 16" fill="none">
+          <path d="M3.5 6 8 10.5 12.5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+    </summary>
+    <div class="agentic-story-content prose">
+      <HolidayStory />
+    </div>
+  </details>
+  <div class="current-products">
+    <p class="mono">WHAT SHIPPED</p>
+    <ul>
+      {
+        shippedProducts.map((product) => (
+          <li>
+            <a class="current-product-card" href={product.url} target="_blank" rel="noopener noreferrer">
+              <strong>
+                {product.name} <span aria-hidden="true">↗</span>
+              </strong>
+              <span>{product.description}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</article>
+
+<style>
+  .story-disclosure {
+    margin-top: 24px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    corner-shape: squircle;
+    background: var(--surface-soft);
+    transition:
+      border-color 0.2s var(--ease-out),
+      background-color 0.2s var(--ease-out),
+      margin-inline 0.22s var(--ease-out);
+  }
+
+  .story-disclosure:hover,
+  .story-disclosure[open] {
+    border-color: color-mix(in srgb, var(--base-accent) 55%, var(--line));
+  }
+
+  .story-disclosure summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 20px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .story-disclosure summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .story-disclosure summary:focus-visible {
+    outline: 2px solid var(--base-accent);
+    outline-offset: -2px;
+    border-radius: 10px;
+    corner-shape: squircle;
+  }
+
+  .story-disclosure__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .story-disclosure__eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--base-accent);
+  }
+
+  .story-disclosure__title {
+    font: 600 16px/1.35 var(--font-body);
+    color: var(--base-text);
+  }
+
+  .story-disclosure__toggle {
+    flex: none;
+    display: grid;
+    place-items: center;
+    color: var(--text-muted);
+    transition:
+      transform 0.22s var(--ease-out),
+      color 0.2s var(--ease-out);
+  }
+
+  .story-disclosure__toggle svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .story-disclosure summary:hover .story-disclosure__toggle {
+    color: var(--base-accent);
+  }
+
+  .story-disclosure[open] .story-disclosure__toggle {
+    transform: rotate(180deg);
+    color: var(--base-accent);
+  }
+
+  .agentic-story-content {
+    border-top: 1px solid var(--line);
+    padding: 20px 20px 24px;
+  }
+
+  @media (max-width: 47.999rem) {
+    .story-disclosure summary {
+      padding: 16px 14px;
+    }
+
+    .agentic-story-content {
+      padding: 16px 14px 20px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .story-disclosure,
+    .story-disclosure__toggle {
+      transition: none;
+    }
+  }
+</style>

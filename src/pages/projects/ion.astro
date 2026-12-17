@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../../layouts/base-layout.astro';
+import '../../styles/archive.css';
+---
+
+<BaseLayout
+	title="Creative Studio & Quivio — Eric Amodio"
+	description="Visual authoring at ion: leading product and engineering for Creative Studio, then leading product, engineering, and UX for Quivio."
+>
+	<main id="main" class="subpage-main shell section-space">
+		<header class="archive-heading">
+			<nav class="page-breadcrumb" aria-label="Breadcrumb">
+				<a class="back-link" href="/projects">Projects</a>
+				<span class="page-breadcrumb__sep" aria-hidden="true">/</span>
+				<span aria-current="page">ion interactive</span>
+			</nav>
+			<h1 class="page-title">Make it easier<br /><em>to make things.</em></h1>
+			<p class="prose">
+				At ion, I joined a 3-person engineering team and grew into leading engineering, product, and design for the platform while staying hands-on in architecture and code. Over nearly eight years I helped grow the company from ~15 to ~65 people, scale revenue ~4x, and serve 300M+ requests/month for enterprise customers including Dell, Microsoft, Salesforce, Citrix, Aetna, and athenahealth, moving from bare-metal Rackspace servers to Kubernetes on Azure before ScribbleLive’s 2017 acquisition.
+			</p>
+		</header>
+		<nav class="archive-jumps" aria-label="Case study sections">
+			<a href="#creative-studio">Creative Studio <span aria-hidden="true">↓</span></a>
+			<a href="#quivio">Quivio &amp; demo <span aria-hidden="true">↓</span></a>
+		</nav>
+		<section id="creative-studio" class="archive-section" aria-labelledby="studio-title">
+			<div class="case-intro">
+				<div>
+					<p class="eyebrow">Led product &amp; engineering</p>
+					<h2 id="studio-title" class="section-title">Creative Studio</h2>
+				</div>
+				<div>
+					<p>
+						Creative Studio reimagined how marketers edited and created within our existing landing-page and microsite platform. I led product and engineering as we built a fully WYSIWYG environment with integrated A/B testing (with 75%+ of customers reporting 100%+ conversion lift) where authors could work directly on the page.
+					</p>
+					<p>
+						The component system packaged ~40 composable HTML, CSS, and JavaScript web components backed by RESTful APIs into reusable building blocks that our team and third-party developers could extend in the same visual workflow. Paired with <strong>QuickStarts &amp; QuickStart Cloud</strong> cross-instance cloning, launch times dropped from weeks down to 15 minutes or a few hours.
+					</p>
+				</div>
+			</div>
+			<figure class="case-media studio-media">
+				<img
+					src="/assets/creative-studio.webp"
+					alt="Historical Creative Studio interface showing an interactive page and its layout, content, and page controls"
+					width="852"
+					height="446"
+					loading="lazy"
+				/>
+				<figcaption>
+					Creative Studio, pictured in an original <a
+						href="https://media.trustradius.com/product-downloadables/tg/th/GTXJQWVZTRC5.pdf"
+						target="_blank"
+						rel="noopener noreferrer">ion product brochure</a
+					>.
+				</figcaption>
+			</figure>
+			<div class="case-decisions">
+				<article>
+					<p class="mono">01 / Direct manipulation</p>
+					<h3>Build where you can see it.</h3>
+					<p>
+						Working visually let authors shape the page itself, bringing the content and its presentation into the same environment.
+					</p>
+				</article>
+				<article>
+					<p class="mono">02 / Reuse &amp; extend</p>
+					<h3>Give people building blocks.</h3>
+					<p>
+						Developers could add functionality through components. Authors could use those components as part of an experience without rebuilding their internals.
+					</p>
+				</article>
+			</div>
+			<p class="case-source">
+				By 2014 we’d expanded it into responsive marketing apps with visual editing, rules, multistep flows, and A/B testing.{' '}
+				<a
+					class="text-link"
+					href="https://www.prnewswire.com/news-releases/ion-interactive-pivots-with-a-platform-for-marketing-apps-254349471.html"
+					target="_blank"
+					rel="noopener noreferrer">Read the announcement</a
+				>
+			</p>
+		</section>
+		<section id="quivio" class="archive-section" aria-labelledby="quivio-title">
+			<div class="case-intro">
+				<div>
+					<p class="eyebrow">Led product, engineering, and UX</p>
+					<h2 id="quivio-title" class="section-title">Quivio</h2>
+					<p class="mono case-codename">Originally Project Faraday</p>
+				</div>
+				<div>
+					<p>
+						We later built Quivio, a visual platform for quizzes, assessments, surveys, and interactive finders. I set the direction and worked hands-on across product, engineering, and UX alongside the team.
+					</p>
+					<p>
+						Built as a TypeScript and Aurelia SPA backed by ASP.NET Core microservices on Azure and Auth0 SSO, the editor gave authors live side-by-side preview, undo/redo, and autosave so they could focus on the experience while the platform handled scoring and connected results.
+					</p>
+				</div>
+			</div>
+			<figure class="case-media">
+				<video
+					controls
+					playsinline
+					preload="none"
+					poster="/assets/quivio-editor.webp"
+					width="1152"
+					height="558"
+					aria-label="Quivio visual editor demo"
+					aria-describedby="quivio-demo-description"
+				>
+					<source src="/assets/quivio-demo.mp4" type="video/mp4" />
+					<p><a href="/assets/quivio-demo.mp4">Download the Quivio editor demo</a>.</p>
+				</video>
+				<figcaption id="quivio-demo-description">
+					32-second silent demo: edit questions and answer choices in the visual flow, then switch between grade-specific results and edit their text in place.
+				</figcaption>
+			</figure>
+			<div class="case-decisions">
+				<article>
+					<p class="mono">01 / Keep your place</p>
+					<h3>Context stays in view.</h3>
+					<p>
+						A visual sequence of cards showed how the experience fit together. Authors could edit questions and results without losing their place in the flow.
+					</p>
+				</article>
+				<article>
+					<p class="mono">02 / Let the tool do it</p>
+					<h3>Fewer things to configure.</h3>
+					<p>
+						Mark a correct answer. Choose the outcomes. Scoring and connected results followed, with chart types selected to suit the question.
+					</p>
+				</article>
+				<article>
+					<p class="mono">03 / Room to experiment</p>
+					<h3>Make changes recoverable.</h3>
+					<p>
+						Undo, automatic saving, and separate draft and published content helped authors try an idea before putting their changes in front of participants.
+					</p>
+				</article>
+			</div>
+			<div class="case-architecture">
+				<div class="case-architecture__head">
+					<p class="eyebrow">Architecture &amp; collaboration</p>
+					<h3>Under the surface.</h3>
+				</div>
+				<div class="case-architecture__body">
+					<p>
+						The authoring application and participant runtime were separate parts of the platform, connected by a shared experience model that handled questions, participant state, conditional paths, and results.
+					</p>
+					<p>
+						Live side-by-side preview ran on the same runtime against unpublished content, alongside embedding and audience statistics.
+					</p>
+					<p>
+						Design and engineering worked side by side: lots of pairing, prototyping, and user testing. I wore a few hats across product, UX, and code, right alongside a great team.
+					</p>
+					<p class="mono case-stack">TypeScript · Aurelia · D3 · ASP.NET Core · Auth0 · Azure</p>
+				</div>
+			</div>
+		</section>
+		<figure class="colleague-quote">
+			<blockquote>“He can imagine what would delight people, and he can build it.”</blockquote>
+			<figcaption>
+				<a href="https://www.linkedin.com/in/eamodio/" target="_blank" rel="noopener noreferrer">Scott Brinker (on LinkedIn)</a> · on working together at ion
+			</figcaption>
+		</figure>
+	</main>
+</BaseLayout>

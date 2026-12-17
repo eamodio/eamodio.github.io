@@ -1,0 +1,219 @@
+.blog-index {
+	min-height: calc(100svh - 220px);
+}
+.blog-heading {
+	max-width: 780px;
+	margin-bottom: 72px;
+}
+.blog-heading > p:last-child {
+	margin-top: 28px;
+	font-size: 18px;
+	line-height: 1.8;
+	max-width: 640px;
+}
+.post-row {
+	display: grid;
+	grid-template-columns: 180px 1fr;
+	gap: 40px;
+	padding: 40px 0;
+	border-top: 1px solid var(--line);
+}
+.post-row:last-of-type {
+	border-bottom: 1px solid var(--line);
+}
+.post-date {
+	font: 12px var(--font-family-mono);
+	line-height: 1.8;
+	padding-top: 6px;
+}
+.post-date span {
+	display: block;
+	color: var(--text-muted);
+	margin-top: 8px;
+}
+.post-row h2 {
+	font-size: clamp(26px, 3vw, 38px);
+}
+.post-row h2 a {
+	text-decoration: none;
+}
+.post-row h2 span {
+	display: inline-block;
+	color: var(--base-accent);
+	transition: transform 180ms var(--ease-out);
+}
+.post-row h2 a:hover span,
+.post-row h2 a:focus-visible span {
+	transform: translateX(3px);
+}
+.post-row p {
+	font-size: var(--text-body);
+	line-height: var(--leading-body);
+	color: var(--text-secondary);
+	max-width: var(--measure-prose);
+	margin-top: var(--gap-link);
+}
+.post-row .text-link {
+	margin-top: var(--gap-link);
+}
+.article {
+	max-width: 760px;
+	margin-inline: auto;
+}
+.article-header {
+	padding-bottom: 44px;
+	margin-bottom: 44px;
+	border-bottom: 1px solid var(--line);
+}
+.article-header .eyebrow {
+	font-size: var(--text-micro);
+}
+.article-description {
+	font-size: 19px;
+	line-height: 1.7;
+	margin-top: 24px;
+}
+.article-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	padding: 0;
+	list-style: none;
+	margin: 24px 0 0;
+}
+.article-tags li {
+	padding: 4px 10px;
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	corner-shape: squircle;
+	font: var(--text-micro) / var(--leading-body) var(--font-family-mono);
+	color: var(--text-muted);
+}
+.article-content {
+	font-size: 18px;
+	line-height: 1.85;
+	overflow-wrap: anywhere;
+}
+.article-content > * + * {
+	margin-top: 24px;
+}
+.article-content h2 {
+	font-size: 30px;
+	margin-top: 48px;
+	margin-bottom: 24px;
+}
+.article-content h3 {
+	font-size: 24px;
+	margin-top: 40px;
+}
+.article-content p {
+	color: var(--text-secondary);
+}
+.article-content a {
+	color: var(--accent-secondary);
+}
+.article-content a:hover,
+.article-content a:focus-visible {
+	color: var(--base-accent);
+}
+.article-content img {
+	max-width: 100%;
+	height: auto;
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	corner-shape: squircle;
+	margin-block: 32px 12px;
+}
+.article-content p:has(> em:only-child) {
+	font-size: 13px;
+	color: var(--text-muted);
+}
+.article-content em {
+	font-style: italic;
+	color: inherit;
+}
+.article-content blockquote {
+	margin-inline: 0;
+	padding: 12px 0 12px 24px;
+	border-left: 3px solid var(--base-accent);
+	font-size: 20px;
+	letter-spacing: -0.02em;
+}
+.article-content blockquote p + p {
+	margin-top: 20px;
+}
+.article-content pre {
+	max-width: 100%;
+	overflow: auto;
+	padding: 20px;
+	border-radius: 10px;
+	corner-shape: squircle;
+	font-size: 14px;
+}
+.article-content :not(pre) > code {
+	background: var(--background-secondary);
+	padding: 2px 5px;
+	border-radius: 4px;
+	corner-shape: squircle;
+	font-size: 0.85em;
+}
+.article-content li {
+	margin-block: 8px;
+}
+.article-author {
+	display: flex;
+	gap: 20px;
+	align-items: center;
+	margin-top: 64px;
+	border-top: 1px solid var(--line);
+	padding-top: 32px;
+}
+.article-author img {
+	width: 60px;
+	height: 60px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+.article-author strong {
+	font-size: var(--text-body);
+}
+.article-author p {
+	font-size: 12px;
+	margin-block: 4px;
+}
+@media (max-width: 47.999rem) {
+	.blog-heading {
+		margin-bottom: 40px;
+	}
+	.post-row {
+		grid-template-columns: 1fr;
+		gap: 18px;
+		padding: 28px 0;
+	}
+	.post-date {
+		display: flex;
+		gap: 20px;
+		font-size: 10px;
+	}
+	.post-date span {
+		margin: 0;
+	}
+	.article-header {
+		padding-bottom: 28px;
+		margin-bottom: 28px;
+	}
+	.article-description {
+		font-size: 17px;
+	}
+	.article-content {
+		font-size: 17px;
+		line-height: 1.85;
+	}
+	.article-content blockquote {
+		font-size: 18px;
+		padding-left: 18px;
+	}
+	.article-author {
+		gap: 16px;
+	}
+}

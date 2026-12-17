@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/base-layout.astro';
+---
+
+<BaseLayout title="404 — Eric Amodio" description="That page isn’t in this repo.">
+  <main id="main" class="not-found-page subpage-main shell section-space">
+    <p class="eyebrow">$ git checkout -- unknown</p>
+    <h1 class="page-title">Commit not found.</h1>
+    <p class="prose">That path isn’t in this branch. Head back to the career log or browse all projects instead.</p>
+    <div class="actions">
+      <a class="button primary" href="/">Back home <span aria-hidden="true">→</span></a>
+      <a class="button ghost" href="/projects">All projects <span aria-hidden="true">→</span></a>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .not-found-page {
+    max-width: 680px;
+    margin-inline: auto;
+    min-height: calc(100svh - 220px);
+  }
+  .not-found-page .page-title {
+    margin-bottom: 16px;
+  }
+</style>

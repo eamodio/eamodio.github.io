@@ -1,0 +1,134 @@
+---
+import BrandMark from './brand-mark.astro';
+import { navLinks, socialLinks } from '../data/site';
+
+const pathname = Astro.url.pathname;
+const onHome = pathname === '/';
+const home = onHome ? '' : '/';
+const primaryLinks = navLinks.filter(link => !link.isContact);
+---
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="wordmark" href="/" aria-label="Eric Amodio, home"><BrandMark /></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      {
+        primaryLinks.map(link => (
+          <a
+            href={`${home}${link.hash}`}
+            data-section={link.section}
+            aria-current={link.page && (pathname === link.page || pathname.startsWith(`${link.page}/`)) ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="header-actions">
+      <nav class="header-social" aria-label="Social profiles">
+        {
+          socialLinks.map((link) => {
+            const isEmail = link.id === 'email';
+            return (
+              <a
+                href={isEmail ? `${home}#contact` : link.url}
+                target={!isEmail && link.external ? '_blank' : undefined}
+                rel={!isEmail && link.external ? 'noopener noreferrer' : undefined}
+                aria-label={isEmail ? 'Say hello' : link.ariaLabel}
+                title={isEmail ? 'Say hello' : undefined}
+              >
+              {link.id === 'github' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M9 19c-4 1-4-2-6-2m12 5v-4c0-1-.3-1.7-.8-2.2 3-.3 6.1-1.4 6.1-6.7a5.2 5.2 0 0 0-1.4-3.6A4.8 4.8 0 0 0 18.8 2S17.7 1.7 15 3.4a13.3 13.3 0 0 0-7 0C5.3 1.7 4.2 2 4.2 2a4.8 4.8 0 0 0-.1 3.5A5.2 5.2 0 0 0 2.7 9c0 5.3 3.1 6.4 6.1 6.7C8.3 16.2 8 17 8 18v4" />
+                </svg>
+              )}
+              {link.id === 'bluesky' && (
+                <svg
+                  viewBox="0 0 25 25"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5.99 2.55c2.63 2.25 5.47 6.8 6.51 9.25 1.04-2.44 3.88-7 6.51-9.25C20.91.93 24-.33 24 3.66c0 .8-.4 6.7-.64 7.66-.82 3.34-3.81 4.19-6.47 3.67 4.65.9 5.83 3.88 3.28 6.86-4.86 5.65-6.98-1.42-7.52-3.23-.1-.34-.15-.5-.15-.36 0-.13-.05.02-.15.36-.54 1.8-2.66 8.88-7.52 3.23-2.55-2.98-1.37-5.96 3.28-6.86-2.66.52-5.65-.33-6.47-3.67C1.4 10.37 1 4.46 1 3.67c0-4 3.08-2.74 4.99-1.12Z" />
+                </svg>
+              )}
+              {link.id === 'twitter' && (
+                <svg
+                  aria-hidden="true"
+                  viewBox="-1 -1 27 27"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <path d="M24.97 4.775a10.715 10.715 0 0 1-2.563 2.643 14.55 14.55 0 0 1-.584 4.771 14.807 14.807 0 0 1-1.83 3.936 15.49 15.49 0 0 1-2.92 3.332c-1.127.964-2.488 1.734-4.082 2.31-1.595.577-3.298.865-5.11.863-2.86 0-5.477-.765-7.85-2.295.37.042.781.063 1.235.063 2.373 0 4.489-.728 6.347-2.184a4.974 4.974 0 0 1-2.975-1.02 5.009 5.009 0 0 1-1.808-2.529c.348.054.67.08.966.08.453 0 .901-.058 1.345-.175a5.02 5.02 0 0 1-2.933-1.764c-.776-.933-1.164-2.017-1.166-3.253V9.49c.717.4 1.487.617 2.31.65a5.09 5.09 0 0 1-1.66-1.82 5.007 5.007 0 0 1-.62-2.438c0-.928.232-1.788.698-2.58a14.462 14.462 0 0 0 4.66 3.776c1.83.944 3.79 1.469 5.88 1.574a5.62 5.62 0 0 1-.127-1.17c0-1.414.498-2.62 1.496-3.617.997-.996 2.201-1.495 3.613-1.496 1.477 0 2.722.539 3.735 1.617a10.012 10.012 0 0 0 3.244-1.234c-.391 1.214-1.14 2.153-2.248 2.818a10.146 10.146 0 0 0 2.944-.79z" />
+                </svg>
+              )}
+              {link.id === 'linkedin' && (
+                <svg
+                  viewBox="1 1 22 22"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="3" />
+                  <path d="M7.5 10.5v6M11.5 16.5v-6m0 2.5a2.5 2.5 0 0 1 5 0v3.5" />
+                  <circle cx="7.5" cy="7.5" r=".75" fill="currentColor" stroke="none" />
+                </svg>
+              )}
+              {link.id === 'email' && (
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m2 6 10 8L22 6" />
+                </svg>
+              )}
+            </a>
+            );
+          })
+        }
+      </nav>
+      <ea-theme-toggle>
+        <svg class="theme-toggle-fallback" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="fallback-moon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+          <g class="fallback-sun"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4" /></g>
+        </svg>
+      </ea-theme-toggle>
+      <ea-site-menu>
+        <details class="mobile-menu-fallback">
+          <summary>Menu</summary>
+          <nav aria-label="Mobile navigation">
+            {navLinks.map(link => <a href={`${home}${link.hash}`}>{link.label}</a>)}
+            {
+              socialLinks.map((link) => (
+                <a
+                  href={link.url}
+                  target={link.external ? '_blank' : undefined}
+                  rel={link.external ? 'noopener noreferrer' : undefined}
+                >
+                  {link.label}
+                </a>
+              ))
+            }
+          </nav>
+        </details>
+      </ea-site-menu>
+    </div>
+  </div>
+</header>
+<script>
+  import './site-menu';
+  import './theme-toggle';
+</script>

@@ -1,0 +1,61 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/base-layout.astro';
+import '../../styles/blog.css';
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: post }));
+}
+type Props = CollectionEntry<'blog'>;
+const post = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout
+  title={`${post.data.title} — Eric Amodio`}
+  description={post.data.description}
+  image={post.data.heroImage}
+  article
+>
+  <main id="main" class="subpage-main shell section-space">
+    <nav class="page-breadcrumb" aria-label="Breadcrumb">
+      <a class="back-link" href="/blog">Writing</a>
+      <span class="page-breadcrumb__sep" aria-hidden="true">/</span>
+      <span aria-current="page">Article</span>
+    </nav>
+    <article class="article">
+      <header class="article-header">
+        <p class="eyebrow">
+          <time datetime={post.data.pubDate.toISOString()}
+            >{
+              post.data.pubDate.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                timeZone: 'UTC',
+              })
+            }</time
+          > · {post.data.author}
+        </p>
+        <h1 class="page-title">{post.data.title}</h1><p class="article-description">{post.data.description}</p>
+        {
+          post.data.tags.length > 0 && (
+            <ul class="article-tags" aria-label="Topics">
+              {post.data.tags.map((tag) => (
+                <li>{tag}</li>
+              ))}
+            </ul>
+          )
+        }
+      </header>
+      <div class="article-content"><Content /></div>
+      <footer class="article-author">
+        <img src="/assets/me.webp" alt="" width="60" height="60" loading="lazy" /><div>
+          <strong>{post.data.author}</strong><p>Creator of GitLens. Former CTO at GitKraken. Always building.</p><a
+            class="text-link"
+            href="/#about">A little more about me</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</BaseLayout>

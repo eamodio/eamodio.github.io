@@ -1,0 +1,70 @@
+<article id="vscode" class="vscode-feature">
+  <div class="prose">
+    <p class="lede">Built on VS Code. <em>Then built VS Code.</em></p>
+    <p>
+      Before VS Code was even open source, I popped open DevTools to track down a bug and emailed the team a patch, which they shipped in the very next release. Once the repo opened up, my first merged PR landed in July 2016, before GitLens even existed. Over the next three years I kept pushing VS Code’s public APIs to their limits, opening upstream PRs and getting to know the team, and ultimately joined Microsoft as a Principal Software Engineer in 2019.
+    </p>
+    <p>
+      On VS Code, engineers owned product, UX, and architecture end to end, shipping directly in the open to millions of developers. Maintaining GitLens at the same time meant I lived on both sides of the API boundary, turning ideas I’d once hacked together against private internals into real public APIs any extension could build on.
+    </p>
+  </div>
+  <ol class="contribution-list">
+    <li>
+      <div class="contribution-head">
+        <h4>The built-in Git extension</h4>
+        <span class="contribution-symbol" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="6" r="2.5" />
+            <circle cx="18" cy="6" r="2.5" />
+            <circle cx="6" cy="18" r="2.5" />
+            <path d="M6 8.5v7M18 8.5c0 4.5-3.5 6-12 6" />
+          </svg>
+        </span>
+      </div>
+      <p>
+        Took over ownership of the built-in Git extension shipping in every copy of VS Code, driving core reliability, SCM APIs, and foundational work like Git worktree support.
+      </p>
+    </li>
+    <li>
+      <div class="contribution-head">
+        <h4>The Timeline view</h4>
+        <span class="contribution-symbol" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+        </span>
+      </div>
+      <p>
+        Brought the File History experience I built in GitLens into VS Code itself as the extensible Timeline view, putting Git commits, local history, and extension events right in the Explorer sidebar. (Yes, history again.)
+      </p>
+    </li>
+    <li>
+      <div class="contribution-head">
+        <h4>VS Code for the Web / Remote Repositories</h4>
+        <span class="contribution-symbol" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6.5 18.5h11a4 4 0 0 0 .8-7.92A5.5 5.5 0 0 0 7.6 9.2 3.75 3.75 0 0 0 6.5 18.5Z" />
+          </svg>
+        </span>
+      </div>
+      <p>
+        Architected the virtual filesystem and workspace foundations behind Remote Repositories, making zero-clone browsing, editing, and committing work natively in github.dev and vscode.dev.
+      </p>
+    </li>
+    <li>
+      <div class="contribution-head">
+        <h4>Early Copilot ghost text</h4>
+        <span class="contribution-symbol" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6-5.6-1.9 5.6-1.9L12 3Z" />
+            <path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2Z" />
+          </svg>
+        </span>
+      </div>
+      <p>
+        Built early multi-line ghost-text prototypes inside VS Code with the Copilot incubation team, hacking inline AI suggestions into the editor before the Inline Completions API existed.
+      </p>
+    </li>
+  </ol>
+</article>

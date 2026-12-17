@@ -1,0 +1,112 @@
+---
+import SiteHeader from '../components/site-header.astro';
+import SiteFooter from '../components/site-footer.astro';
+import { palettes, socialLinks } from '../data/site';
+import '../styles/global.css';
+
+export interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  canonical?: string;
+  article?: boolean;
+}
+const defaultDescription =
+  'Eric Amodio, creator of GitLens, former CTO at GitKraken, and a builder of tools that help developers understand their code.';
+const {
+  title,
+  description = defaultDescription,
+  image = '/assets/social-image.jpg',
+  imageAlt = 'Eric Amodio, creator of GitLens and former CTO at GitKraken',
+  canonical,
+  article = false,
+} = Astro.props;
+const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site);
+const socialImage = new URL(image, Astro.site);
+const isHome = Astro.url.pathname === '/';
+const personSchema = isHome
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: 'Eric Amodio',
+      url: 'https://amod.io',
+      image: 'https://amod.io/assets/social-image.jpg',
+      email: 'mailto:eric@amod.io',
+      jobTitle: 'Software Engineer & Technology Executive',
+      description: defaultDescription,
+      sameAs: socialLinks.filter(link => link.external).map(link => link.url),
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Worcester Polytechnic Institute',
+        url: 'https://www.wpi.edu',
+      },
+      award: 'Microsoft MVP (Developer Technologies)',
+      knowsAbout: [
+        'Developer Tools',
+        'AI Coding Agents',
+        'Git',
+        'VS Code',
+        'TypeScript',
+        'Software Architecture',
+        'Engineering Leadership',
+      ],
+    }
+  : null;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary" />
+    {personSchema && <script type="application/ld+json" set:html={JSON.stringify(personSchema).replace(/</g, '\\u003c')} />}
+    <meta name="generator" content={Astro.generator} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:creator" content="@eamodio" />
+    <meta name="theme-color" content="#120024" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fdfcff" media="(prefers-color-scheme: light)" />
+    <script is:inline define:vars={{ palettes }}>
+      try {
+        const saved = JSON.parse(localStorage.getItem('themeConfig') || 'null');
+        if (saved && ['dark', 'light'].includes(saved.mode) && palettes.includes(saved.palette)) {
+          Object.assign(document.documentElement.dataset, {
+            theme: saved.mode,
+            palette: saved.palette,
+          });
+        }
+      } catch {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <SiteHeader />
+    <slot />
+    <SiteFooter />
+    <script>
+      import '../components/site-interactions';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+---
+import { conversations } from '../data/history';
+---
+<section id="talks" class="conversation-archive" aria-labelledby="conversations-heading">
+  <header class="conversation-archive__header">
+    <h3 id="conversations-heading" class="mono">Talks, podcasts &amp; interviews</h3>
+    <span class="mono conversation-archive__count">{conversations.length} appearances</span>
+  </header>
+  <ul class="conversation-list">
+    {conversations.map(item => (
+      <li>
+        <a class="conversation-row" href={item.url} target="_blank" rel="noopener noreferrer">
+          <span class="conversation-meta">
+            <span class="conversation-year mono">{item.year}</span>
+            <span class="conversation-kind mono">{item.type}</span>
+          </span>
+          <span class="conversation-body">
+            <span class="conversation-title">{item.title}</span>
+            <span class="conversation-event">{item.event}</span>
+          </span>
+          <span class="conversation-action mono">
+            <span>{item.action}</span>
+            <span class="conversation-arrow" aria-hidden="true">↗</span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

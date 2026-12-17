@@ -1,19 +1,22 @@
 {
+	"extends": "astro/tsconfigs/strict",
 	"compilerOptions": {
+		"allowImportingTsExtensions": true,
+		"allowSyntheticDefaultImports": true,
+		"exactOptionalPropertyTypes": true,
+		"experimentalDecorators": true,
 		"forceConsistentCasingInFileNames": true,
-		"lib": ["es5", "dom", "dom.iterable", "es2015.iterable"],
-		"module": "es2015",
-		"moduleResolution": "node",
+		"libReplacement": false,
 		"noFallthroughCasesInSwitch": true,
+		"noImplicitOverride": true,
 		"noImplicitReturns": true,
-		"noUnusedLocals": false,
-		"outDir": "dist",
-		"resolveJsonModule": true,
-		"rootDir": "src",
-		"skipLibCheck": true,
-		"sourceMap": true,
-		"strict": true,
-		"target": "es2015"
+		"noUncheckedIndexedAccess": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"target": "es2023",
+		"useDefineForClassFields": false,
+		"useUnknownInCatchVariables": false
 	},
-	"exclude": ["node_modules", "**/dist", "**/*.d.ts"]
+	"include": [".astro/types.d.ts", "src/**/*", "tests/**/*", "astro.config.mjs", "playwright.config.ts"],
+	"exclude": ["node_modules", "dist"]
 }

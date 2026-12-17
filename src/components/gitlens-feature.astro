@@ -1,0 +1,58 @@
+---
+import { gitlens } from '../data/site';
+---
+
+<article id="gitlens" class="gitlens-feature">
+  <div class="prose">
+    <p class="lede">It started with one question: <em>why did this code change?</em></p>
+    <p>
+      I’ve always learned the most about a codebase by digging into its history, especially when tracking down bugs in unfamiliar code. I couldn’t find a tool that surfaced that context without pulling me out of the editor, so I built one. That solo side project grew into one of the most installed extensions in VS Code, backed by a decade of fast history and diff workflows at scale and deep rewrites to run remotely and on the web in vscode.dev and github.dev.
+    </p>
+    <figure class="feature-quote">
+      <blockquote>
+        “I have never seen such an amazing plugin for @code as GitLens. You NEED to try this. NOW.”
+      </blockquote>
+      <figcaption>
+        <a href="https://twitter.com/shanselman" target="_blank" rel="noopener noreferrer">Scott Hanselman (@shanselman)</a> · September 14, 2017
+      </figcaption>
+    </figure>
+    <p>
+      Ten years in and GitLens isn’t coasting on inline blame. It’s been rebuilt around an all-new Commit Graph designed for how software gets built now: instant switching between worktrees, expanded visualizations that show both your history and where parallel agents are working or hitting bottlenecks, and Git health tooling that keeps repositories fast for both humans and agents.
+    </p>
+    <p>
+      Layered on top of that graph, AI-enhanced workflows handle everything from composing clean commits out of sprawling diffs to interactive rebase, conflict resolution, and code review, keeping parallel agents moving while keeping you in control.
+    </p>
+    <div class="gitlens-meta-bar">
+      <div class="project-proof">
+        <strong>{gitlens.installs}</strong><span>installs<br /><small>VS Code Marketplace</small></span>
+      </div>
+      <div class="log-row__links">
+        <a class="text-link" href={gitlens.url} target="_blank" rel="noopener noreferrer">Explore GitLens</a>
+        <a class="text-link" href={gitlens.source} target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+      </div>
+    </div>
+  </div>
+  <figure class="gitlens-visual">
+    <div class="gitlens-stage">
+      <ea-image-lens lightbox caption="GitLens Commit Graph">
+        <a
+          href="/assets/gitlens-graph.webp"
+          aria-label="Open the GitLens Commit Graph screenshot at full size"
+        >
+          <img
+            src="/assets/gitlens-graph.webp"
+            alt="GitLens Commit Graph in VS Code, showing connected branches, commits, and their authors"
+            width="1193"
+            height="744"
+            loading="lazy"
+          />
+        </a>
+      </ea-image-lens>
+    </div>
+    <figcaption class="caption">Branches, worktrees, and agent sessions, side by side. Parallel work you can still read.</figcaption>
+  </figure>
+</article>
+
+<script>
+  import './image-lens';
+</script>

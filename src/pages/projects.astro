@@ -1,0 +1,179 @@
+---
+import BaseLayout from '../layouts/base-layout.astro';
+import GitHubContributions from '../components/github-contributions.astro';
+import { earlySoftware, flagshipWork, toolsArchive } from '../data/history';
+import { gitlens } from '../data/site';
+import '../styles/archive.css';
+
+const featuredProducts = flagshipWork.filter(item => item.image);
+const gridProducts = flagshipWork.filter(item => !item.image);
+---
+
+<BaseLayout
+	title="Projects — Eric Amodio"
+	description={`From parallel-agent environments and developer tools with ${gitlens.installs} installs to open-source utilities, visual authoring platforms, and early Windows software.`}
+>
+	<main id="main" class="subpage-main shell section-space">
+		<header class="archive-heading">
+			<nav class="page-breadcrumb" aria-label="Breadcrumb">
+				<a class="back-link" href="/#projects">Home</a>
+				<span class="page-breadcrumb__sep" aria-hidden="true">/</span>
+				<span aria-current="page">Projects</span>
+			</nav>
+			<h1 class="page-title">Things I’ve built.<br /><em>And helped shape.</em></h1>
+			<p class="prose">
+				From parallel-agent environments and developer tools with {gitlens.installs} installs to open-source utilities, visual authoring platforms, and early Windows software.
+			</p>
+		</header>
+		<nav class="archive-jumps" aria-label="Projects sections">
+			<a href="#products">Products <span aria-hidden="true">↓</span></a>
+			<a href="#open-source">Open source <span aria-hidden="true">↓</span></a>
+			<a href="#bettasoft">Shareware &amp; freeware <span aria-hidden="true">↓</span></a>
+		</nav>
+		<section id="products" class="archive-section" aria-labelledby="products-title">
+			<div class="archive-section-heading">
+				<p class="eyebrow">2010–2026</p>
+				<h2 id="products-title" class="section-title">Products &amp; platforms.</h2>
+				<p class="prose">
+					Products, platforms, and developer tools I’ve built and led across GitKraken, Microsoft, CodeStream, and ion interactive.
+				</p>
+			</div>
+			<div class="archive-features">
+				{featuredProducts.map(item => (
+					<article
+						id={item.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}
+						class="archive-feature archive-feature--multi"
+					>
+						<span class="archive-feature__media">
+							<img
+								src={item.image!.src}
+								width={item.image!.width}
+								height={item.image!.height}
+								alt={item.image!.alt}
+								loading="lazy"
+							/>
+						</span>
+						<div class="archive-feature__body">
+							<span class="archive-kind mono">{item.kind}</span>
+							<h3>{item.name}</h3>
+							<p class="prose">{item.description}</p>
+							<ul class="flagship-links" aria-label={`${item.name} links`}>
+								{item.links.map(link => {
+									const isExternal = link.url.startsWith('https://');
+									const needsContext = !link.label.toLowerCase().includes(item.name.toLowerCase());
+									return (
+										<li>
+											<a
+												class="text-link"
+												href={link.url}
+												aria-label={needsContext ? `${link.label}: ${item.name}` : undefined}
+												target={isExternal ? '_blank' : undefined}
+												rel={isExternal ? 'noopener noreferrer' : undefined}
+											>
+												{link.label}
+											</a>
+										</li>
+									);
+								})}
+							</ul>
+						</div>
+					</article>
+				))}
+			</div>
+			<div class="flagship-grid">
+				{gridProducts.map(item => (
+					<article class="flagship-card">
+						<span class="archive-kind mono">{item.kind}</span>
+						<h3>{item.name}</h3>
+						<p class="prose">{item.description}</p>
+						<ul class="flagship-links" aria-label={`${item.name} links`}>
+							{item.links.map(link => {
+								const isExternal = link.url.startsWith('https://');
+								const needsContext = !link.label.toLowerCase().includes(item.name.toLowerCase());
+								return (
+									<li>
+										<a
+											class="text-link"
+											href={link.url}
+											aria-label={needsContext ? `${link.label}: ${item.name}` : undefined}
+											target={isExternal ? '_blank' : undefined}
+											rel={isExternal ? 'noopener noreferrer' : undefined}
+										>
+											{link.label}
+										</a>
+									</li>
+								);
+							})}
+						</ul>
+					</article>
+				))}
+			</div>
+			<a class="archive-feature" href="/projects/ion">
+				<span class="archive-feature__media">
+					<img
+						src="/assets/creative-studio.webp"
+						width="852"
+						height="446"
+						alt="Creative Studio’s visual authoring interface, shown in an original ion product brochure"
+						loading="lazy"
+					/>
+				</span>
+				<div class="archive-feature__body">
+					<span class="archive-kind mono">2010–2017 · ion interactive</span>
+					<h3>Creative Studio &amp; Quivio</h3>
+					<p class="prose">
+						From an extensible web-authoring environment to a visual builder for interactive quizzes, assessments, and finders.
+					</p>
+					<span class="text-link">See the work and watch the Quivio demo</span>
+				</div>
+			</a>
+		</section>
+		<section id="open-source" class="archive-section" aria-labelledby="open-source-title">
+			<div class="archive-section-heading">
+				<p class="eyebrow">Contributions &amp; projects</p>
+				<h2 id="open-source-title" class="section-title">Open source.</h2>
+				<p class="prose">
+					Extensions, themes, prototypes, and utilities built to remove everyday friction, alongside years of upstream contributions across the tools I use.
+				</p>
+			</div>
+			<GitHubContributions />
+			<div class="archive-rows">
+				{toolsArchive.map(tool => (
+					<article>
+						<span class="archive-kind mono">{tool.kind}</span>
+						<div>
+							<h3>
+								<a class="text-link" href={tool.url} target="_blank" rel="noopener noreferrer">
+									{tool.name}
+								</a>
+							</h3>
+							<p class="prose">{tool.description}</p>
+						</div>
+					</article>
+				))}
+			</div>
+		</section>
+		<section id="bettasoft" class="archive-section" aria-labelledby="bettasoft-title">
+			<div class="archive-section-heading">
+				<p class="eyebrow">1996–2017</p>
+				<h2 id="bettasoft-title" class="section-title">Shareware &amp; freeware.</h2>
+				<p class="prose">
+					Tray E-Mail, my free college POP3 notifier, was one chapter. Tray utilities, an Outlook add-in, and tools for the Visual Basic editor followed. Mail Alert came later than that first notifier and became the flagship commercial product of Bettasoft.
+				</p>
+			</div>
+			<p class="archive-note">
+				I still have the old Tray E-Mail page from November 1996 (v1.1.9 beta): multiple mailboxes, audio and visual alerts, and a built-in message browser. I built it for myself, and it grew from there with ideas from my roommate.
+			</p>
+			<div class="early-products">
+				{earlySoftware.map(product => (
+					<article id={product.id}>
+						<span class="archive-kind mono">{product.kind}</span>
+						<h3>{product.name}</h3>
+						<p class="prose">{product.description}</p>
+						<p class="archive-note">{product.note}</p>
+					</article>
+				))}
+			</div>
+		</section>
+	</main>
+</BaseLayout>

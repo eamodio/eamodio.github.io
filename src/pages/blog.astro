@@ -1,0 +1,57 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/base-layout.astro';
+import '../styles/blog.css';
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<BaseLayout
+  title="Writing — Eric Amodio"
+  description="Notes on developer tools, understanding code, and the things I’m building."
+>
+  <main id="main" class="blog-index subpage-main shell section-space">
+    <header class="blog-heading">
+      <nav class="page-breadcrumb" aria-label="Breadcrumb">
+        <a class="back-link" href="/#writing">Home</a>
+        <span class="page-breadcrumb__sep" aria-hidden="true">/</span>
+        <span aria-current="page">Writing</span>
+      </nav>
+      <h1 class="page-title">Mostly building.<br /><em>Occasionally writing.</em></h1>
+      <p class="prose">
+        Notes on developer tools, understanding code, and what I’m shipping next. More of my public storytelling lives in <a href="/#talks">talks and podcasts</a>.
+      </p>
+    </header>
+    <div>
+      {
+        posts.map((post) => (
+          <article class="post-row">
+            <div class="post-date">
+              <time datetime={post.data.pubDate.toISOString()}>
+                {post.data.pubDate.toLocaleDateString('en-US', {
+                  month: 'short',
+                  day: 'numeric',
+                  year: 'numeric',
+                  timeZone: 'UTC',
+                })}
+              </time>
+              {post.data.tags[0] && <span>{post.data.tags[0]}</span>}
+            </div>
+            <div>
+              <h2>
+                <a href={`/blog/${post.id}`}>
+                  {post.data.title} <span aria-hidden="true">→</span>
+                </a>
+              </h2>
+              <p>{post.data.description}</p>
+              <a class="text-link" href={`/blog/${post.id}`}>
+                Read the article<span class="sr-only">: {post.data.title}</span>
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </main>
+</BaseLayout>

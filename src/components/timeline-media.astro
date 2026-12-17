@@ -1,0 +1,186 @@
+---
+import { talks, type TalkSlug } from '../data/site';
+
+type Kind = 'amethyst' | 'pure' | TalkSlug;
+
+interface Props {
+	kind: Kind;
+}
+
+const { kind } = Astro.props;
+const isProject = kind === 'amethyst' || kind === 'pure';
+const talk = isProject ? undefined : talks[kind];
+---
+
+{
+	isProject ? (
+		<article class:list={['timeline-media', 'timeline-media--project', `timeline-media--${kind}`]}>
+			<div class="timeline-media__visual">
+				{kind === 'amethyst' ? (
+					<ea-project-preview kind="amethyst">
+						<img src="/assets/amethyst-dark.webp" alt="Amethyst’s deep purple VS Code theme" width="727" height="483" loading="lazy" />
+					</ea-project-preview>
+				) : (
+					<ea-project-preview kind="pure">
+						<img src="/assets/pure.webp" alt="Pure clock face with purple geometric background and large, minimal numerals" width="336" height="336" loading="lazy" />
+					</ea-project-preview>
+				)}
+			</div>
+			<div class="timeline-media__copy">
+				<p>
+					{kind === 'amethyst'
+						? 'If I’m going to spend all day in an editor, I’m going to make it mine. And yes, I have a thing for purple. Amethyst is my VS Code theme in dark, light, and high-contrast variants, and the palette behind this site too.'
+						: 'I can’t seem to use anything without hacking on it to make it mine. When I got my first Fitbit, I built Pure: a clean, customizable clock face focused on typography, color, and glanceable stats. When I later moved to a Pixel Watch, I rebuilt Pure all over again for that too.'}
+				</p>
+				{kind === 'amethyst' ? (
+					<div class="log-row__links">
+						<a class="text-link" href="https://marketplace.visualstudio.com/items?itemName=amodio.amethyst-theme" target="_blank" rel="noopener noreferrer">
+							Make your editor a little more purple
+						</a>
+						<a class="text-link" href="https://github.com/eamodio/vscode-amethyst-theme" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+					</div>
+				) : (
+					<a class="text-link" href="https://github.com/eamodio/fitbit-pure" target="_blank" rel="noopener noreferrer">
+						Source on GitHub
+					</a>
+				)}
+			</div>
+		</article>
+	) : talk ? (
+		<article class:list={['timeline-media', 'timeline-media--talk', `timeline-media--${kind}`]}>
+			<a class="timeline-media__thumbnail" href={talk.url} target="_blank" rel="noopener noreferrer" aria-label={talk.action}>
+				<img src={talk.image} alt="" width="1280" height="720" loading="lazy" />
+				<span class="timeline-media__play" aria-hidden="true">
+					<svg viewBox="0 0 16 16" fill="currentColor">
+						<path d="M5 3.25v9.5L13 8 5 3.25Z" />
+					</svg>
+				</span>
+			</a>
+			<div class="timeline-media__copy">
+				<p>{talk.description}</p>
+				<a class="text-link" href={talk.url} target="_blank" rel="noopener noreferrer">{talk.action}</a>
+			</div>
+		</article>
+	) : null
+}
+
+<style>
+	.timeline-media {
+		display: grid;
+		grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+		gap: clamp(1rem, 3vw, 1.75rem);
+		align-items: center;
+		max-width: 50rem;
+	}
+
+	.timeline-media__visual { min-width: 0; }
+	.timeline-media__visual > ea-project-preview {
+    --project-preview-height: 190px;
+    --project-preview-padding: 12px;
+    --project-image-height: 166px;
+    --project-watch-size: 158px;
+    display: block;
+    width: 100%;
+  }
+  .timeline-media__visual img { display: block; width: 100%; height: 190px; object-fit: contain; }
+  .timeline-media--pure { grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); }
+
+	.timeline-media__copy {
+		min-width: 0;
+		font-size: var(--text-body);
+		line-height: var(--leading-body);
+		color: var(--text-secondary);
+	}
+
+	.timeline-media__copy p {
+		margin: 0;
+	}
+
+	.timeline-media__thumbnail {
+		position: relative;
+		display: block;
+		min-width: 0;
+		overflow: hidden;
+		border: 1px solid var(--line);
+		border-radius: 10px;
+		corner-shape: squircle;
+		aspect-ratio: 16 / 9;
+		background: var(--background-secondary, #222);
+		transition: border-color 0.2s var(--ease-out);
+	}
+
+	.timeline-media__thumbnail:hover,
+	.timeline-media__thumbnail:focus-visible {
+		border-color: var(--base-accent);
+	}
+
+	.timeline-media__thumbnail img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 180ms ease;
+	}
+
+	.timeline-media__thumbnail:hover img,
+	.timeline-media__thumbnail:focus-visible img {
+		transform: scale(1.035);
+	}
+
+	.timeline-media__play {
+		position: absolute;
+		inset: 50% auto auto 50%;
+		display: grid;
+		width: 2.5rem;
+		height: 2.5rem;
+		place-items: center;
+		transform: translate(-50%, -50%);
+		border: 1px solid #fff8;
+		border-radius: 50%;
+		background: rgba(0, 0, 0, 0.72);
+		color: #fff;
+		transition:
+			transform 0.2s var(--ease-out),
+			border-color 0.2s var(--ease-out),
+			background-color 0.2s var(--ease-out);
+	}
+
+	.timeline-media__play svg {
+		width: 15px;
+		height: 15px;
+		margin-left: 1px;
+	}
+
+	.timeline-media__thumbnail:hover .timeline-media__play,
+	.timeline-media__thumbnail:focus-visible .timeline-media__play {
+		transform: translate(-50%, -50%) scale(1.08);
+		border-color: var(--base-accent, #fff);
+		background: rgba(0, 0, 0, 0.86);
+	}
+
+	.timeline-media__thumbnail:focus-visible {
+		outline: 2px solid var(--base-accent, currentColor);
+		outline-offset: 3px;
+	}
+
+	@media (max-width: 37.5rem) {
+		.timeline-media,
+		.timeline-media--pure {
+			grid-template-columns: 1fr;
+			gap: 0.85rem;
+		}
+
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.timeline-media__thumbnail,
+		.timeline-media__thumbnail img,
+		.timeline-media__play {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	import './project-preview';
+</script>

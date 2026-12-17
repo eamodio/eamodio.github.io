@@ -1,55 +1,50 @@
 {
-	"name": "amod.io",
+	"name": "eric-amodio-website",
+	"type": "module",
 	"version": "1.0.0",
-	"description": "",
+	"description": "Eric Amodio's personal website and blog - built with Astro and Lit",
+	"author": "Eric Amodio <eric@amod.io>",
+	"license": "MIT",
+	"homepage": "https://amod.io",
 	"repository": {
-		"url": "https://github.com/eamodio/eamodio.github.io",
-		"type": "git"
-	},
-	"private": true,
-	"author": "Eric Amodio",
-	"license": "",
-	"engines": {
-		"node": ">= 12.14.1"
+		"type": "git",
+		"url": "https://github.com/eamodio/eamodio.github.io.git"
 	},
 	"scripts": {
-		"build": "webpack --mode development",
-		"bundle": "webpack --mode production",
-		"lint": "eslint src/**/*.ts --fix",
-		"pretty": "prettier --config .prettierrc --loglevel warn --write \"./**/*.{ts,md,json,html,scss}\"",
-		"serve": "webpack serve --mode production",
-		"tunnel": "npx localtunnel -p 8090",
-		"watch": "webpack serve"
+		"dev": "astro dev",
+		"build": "astro sync && pnpm run check && astro build",
+		"preview": "astro preview",
+		"astro": "astro",
+		"check": "oxlint src tests playwright.config.ts --type-aware --type-check",
+		"check:fix": "oxlint src tests playwright.config.ts --type-aware --type-check --fix",
+		"check:astro": "astro check",
+		"format": "oxfmt",
+		"format:check": "oxfmt --check",
+		"pretest:ux": "pnpm run build",
+		"test:ux": "playwright test",
+		"images": "node scripts/optimize-images.mjs"
 	},
 	"dependencies": {
-		"typed.js": "2.0.12"
+		"astro": "7.5.1",
+		"lit": "3.3.3"
 	},
 	"devDependencies": {
-		"@types/node": "14.17.4",
-		"@typescript-eslint/eslint-plugin": "5.46.1",
-		"@typescript-eslint/parser": "5.46.1",
-		"autoprefixer": "10.4.13",
-		"css-loader": "6.7.3",
-		"eslint": "8.30.0",
-		"eslint-cli": "1.1.1",
-		"eslint-config-prettier": "8.5.0",
-		"eslint-plugin-import": "2.26.0",
-		"fork-ts-checker-webpack-plugin": "6.5.2",
-		"html-loader": "4.2.0",
-		"html-webpack-plugin": "5.5.0",
-		"mini-css-extract-plugin": "2.7.2",
-		"node-sass": "8.0.0",
-		"postcss-loader": "7.0.2",
-		"prettier": "2.8.1",
-		"purgecss-webpack-plugin": "5.0.0",
-		"sass-loader": "13.2.0",
-		"style-loader": "3.3.1",
-		"terser-webpack-plugin": "5.3.6",
-		"ts-loader": "9.4.2",
-		"typescript": "4.9.4",
-		"url-loader": "4.1.1",
-		"webpack": "5.75.0",
-		"webpack-cli": "5.0.1",
-		"webpack-dev-server": "4.11.1"
-	}
+		"@astrojs/check": "0.9.12",
+		"@playwright/test": "1.66.0",
+		"@types/node": "26.6.12",
+		"oxfmt": "0.82.0",
+		"oxlint": "1.97.0",
+		"oxlint-tsgolint": "7.0.2009",
+		"typescript": "7.0.2",
+		"vite-plugin-checker": "1.1.0"
+	},
+	"keywords": [
+		"astro",
+		"lit",
+		"personal-website",
+		"portfolio",
+		"typescript",
+		"web-components"
+	],
+	"packageManager": "pnpm@11.25.0"
 }

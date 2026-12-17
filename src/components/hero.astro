@@ -1,0 +1,49 @@
+<div class="hero-stage">
+  <section class="hero shell" aria-labelledby="hero-title">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <header class="hero-nameplate">
+      <p class="eyebrow hero-prompt"><span class="hero-prompt__text">$ git log --graph --author="Eric Amodio"</span></p>
+      <h1 id="hero-title" aria-label="Eric Amodio">
+        <span class="glitch-name" data-text="Eric Amodio" aria-hidden="true"
+          >Eric <span class="surname">Amodio</span></span
+        >
+      </h1>
+      <p class="hero-tagline">Creator of GitLens · Former CTO at GitKraken · Former VS Code Engineer</p>
+    </header>
+    <div class="hero-copy">
+      <ea-builder-line><p class="builder-fallback">I build things.</p></ea-builder-line>
+		<p class="hero-intro">
+			I’ve spent my career building tools I wished existed. Along the way I created GitLens, helped build VS Code, and shaped Kepler, an agentic development environment.
+		</p>
+		<p class="hero-intro hero-intro--now">
+			Working with a swarm of agents lets me turn ideas into software at the speed I think. Code got cheap, which makes taste, craft, and good engineering matter more than ever.
+      </p>
+      <div class="actions">
+        <a class="button primary" href="#work">Read the log <span aria-hidden="true">↓</span></a><a
+          class="button ghost"
+          href="#about">About me <span aria-hidden="true">↓</span></a
+        >
+      </div>
+    </div>
+    <div class="hero-portrait">
+      <ea-dev-card
+        ><img
+          slot="front-image"
+          src="/assets/me.webp"
+          alt="Eric Amodio"
+          width="900"
+          height="959"
+          fetchpriority="high"
+        /><div class="dev-card-fallback" aria-hidden="true">
+          <span class="dev-card-fallback__serial">SHIPPING SINCE 1996</span>
+          <span class="dev-card-fallback__name">Eric Amodio</span>
+          <p class="dev-card-fallback__traits">BUILDER · ENTREPRENEUR · EXPLORER</p>
+        </div></ea-dev-card
+      >
+    </div>
+  </section>
+</div>
+<script>
+  import './builder-line';
+  import './dev-card';
+</script>

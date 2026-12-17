@@ -1,0 +1,25 @@
+---
+import BrandMark from './brand-mark.astro';
+import { socialLinks } from '../data/site';
+
+const footerSocialLinks = socialLinks.filter((link) => link.external);
+---
+
+<footer class="site-footer shell">
+  <a class="wordmark" href="/" aria-label="Eric Amodio, home"><BrandMark /></a>
+  <p>Built with Astro, Lit, agents, and way too much purple.</p>
+  <nav aria-label="Social links">
+    {
+      footerSocialLinks.map((link) => (
+        <a href={link.url} target="_blank" rel="noopener noreferrer">
+          {link.label} <span aria-hidden="true">↗</span>
+        </a>
+      ))
+    }
+  </nav>
+  <small>© {new Date().getFullYear()} Eric Amodio</small>
+  <ea-marvin></ea-marvin>
+</footer>
+<script>
+  import './marvin';
+</script>

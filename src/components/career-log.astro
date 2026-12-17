@@ -1,0 +1,206 @@
+---
+import '../styles/log.css';
+import GitlensFeature from './gitlens-feature.astro';
+import VscodeFeature from './vscode-feature.astro';
+import IonFeature from './ion-feature.astro';
+import CodestreamFeature from './codestream-feature.astro';
+import CurrentWork from './current-work.astro';
+import TimelineMedia from './timeline-media.astro';
+import { logBranches, logChapters, logRows } from '../data/log';
+
+const branchByName = new Map(logBranches.map((branch) => [branch.name, branch]));
+const jumpChapters = logChapters.filter((chapter) => chapter.featured);
+
+const graphEntries = logRows.map(({ slug, branch, tag, kind, label, date, title, size, blame }) => ({
+	slug,
+	branch,
+	tag,
+	kind,
+	label,
+	date,
+	title,
+	size,
+	...(blame?.when ? { blame: { when: blame.when } } : undefined),
+}));
+
+const headSlug = logRows[0]?.slug;
+const cutoffIndex = logRows.findIndex((row) => row.slug === 'gitlens-created');
+const olderCount = cutoffIndex >= 0 ? logRows.length - cutoffIndex - 1 : 0;
+---
+    <section id="work" class="log-section shell" aria-labelledby="log-title">
+      <span id="log" aria-hidden="true"></span><span id="history" aria-hidden="true"></span>
+      <div class="career-heading">
+        <p class="eyebrow">Commit history</p>
+        <h2 id="log-title" class="section-title">One life. <em>Many branches.</em></h2>
+        <p>Most of my career has run in parallel: day jobs, side projects, and a few merges that changed everything.</p>
+        <nav class="log-jumps" aria-label="Jump to a chapter">
+          {
+            jumpChapters.map((chapter) => (
+              <a href={`#log-${chapter.slug}`} style={`--chapter-color: ${chapter.color}`}>
+                {chapter.label}
+              </a>
+            ))
+          }<a class="log-jumps__archive" href="/projects">All projects <span aria-hidden="true">→</span></a>
+        </nav>
+      </div>
+      <ea-story-log>
+        <ol class="log-rows">
+          {
+            logRows.map((row, index) => (
+              <li
+                class={`log-row log-row--${row.size} log-row--${row.kind}`}
+                id={`log-${row.slug}`}
+                data-slug={row.slug}
+                data-size={row.size}
+                data-older={cutoffIndex >= 0 && index > cutoffIndex ? '' : undefined}
+                style={`--lane-color: ${branchByName.get(row.branch)?.color ?? 'var(--text-secondary)'}`}
+              >
+                <div class="log-row__meta">
+                  <span class="log-row__date">{row.label}</span>
+                </div>
+                <div class="log-row__body">
+                  <div class="log-row__pills">
+                    {row.kicker && <span class="log-row__kicker">{row.kicker}</span>}
+                    <span class="pill pill--branch">
+                      <svg class="pill__icon" viewBox="0 0 16 16" aria-hidden="true">
+                        <path
+                          fill="currentColor"
+                          d="M11.75 2.5a.75.75 0 100 1.5.75.75 0 000-1.5zm-2.25.75a2.25 2.25 0 113 2.122V6A2.5 2.5 0 0110 8.5H6a1 1 0 00-1 1v1.128a2.25 2.25 0 11-1.5 0V5.372a2.25 2.25 0 111.5 0v1.836A2.5 2.5 0 016 7h4a1 1 0 001-1v-.628A2.25 2.25 0 019.5 3.25zM4.25 12a.75.75 0 100 1.5.75.75 0 000-1.5zM3.5 3.25a.75.75 0 111.5 0 .75.75 0 01-1.5 0z"
+                        />
+                      </svg>
+                      <span class="sr-only">Branch:&nbsp;</span>
+                      {row.slug === headSlug && <span class="pill__head">HEAD → </span>}
+                      {branchByName.get(row.branch)?.label ?? row.branch}
+                    </span>
+                    {row.tag && (
+                      <span class="pill pill--tag">
+                        <svg class="pill__icon" viewBox="0 0 16 16" aria-hidden="true">
+                          <path
+                            fill="currentColor"
+                            d="M1 7.775V2.75C1 1.784 1.784 1 2.75 1h5.025c.464 0 .91.184 1.238.513l6.25 6.25a1.75 1.75 0 0 1 0 2.474l-5.026 5.026a1.75 1.75 0 0 1-2.474 0l-6.25-6.25A1.752 1.752 0 0 1 1 7.775Zm1.5 0c0 .066.026.13.073.177l6.25 6.25a.25.25 0 0 0 .354 0l5.025-5.025a.25.25 0 0 0 0-.354l-6.25-6.25a.25.25 0 0 0-.177-.073H2.75a.25.25 0 0 0-.25.25ZM6 5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"
+                          />
+                        </svg>
+                        <span class="sr-only">Tag:&nbsp;</span>
+                        {row.tag}
+                      </span>
+                    )}
+                    {row.blame && (
+                      <ea-blame
+                        author="Eric Amodio"
+                        when={row.blame.when}
+                        date={row.blame.date}
+                        message={row.blame.message}
+                        detail={row.blame.detail}
+                        href={row.blame.href}
+                        link-label={row.blame.linkLabel}
+                      ></ea-blame>
+                    )}
+                  </div>
+                  <h3 class="log-row__title">{row.title}</h3>
+
+                  {row.slug === 'gitkraken' && <CurrentWork />}
+                  {row.slug === 'gitlens-10-years' && <GitlensFeature />}
+                  {row.slug === 'microsoft-vscode' && <VscodeFeature />}
+                  {row.slug === 'codestream' && <CodestreamFeature />}
+                  {row.slug === 'ion' && <IonFeature />}
+                  {row.slug === 'vertical' && (
+                    <div class="log-row__prose prose">
+                      <p>
+                        ViewPoint was a real-time desktop call-management suite (“Outlook for your phone”) for TeleVantage and Wave IP-PBX systems. Localized into six languages, it reached hundreds of thousands of users, including enterprise rollouts at CVS, Staples, and Advance Auto Parts. Over eleven years I shipped twelve major releases, first re-architecting it from monolithic VB3/5 into a multi-layered VB6 platform with push notifications and a public add-in API. I then led a 14-developer distributed team across Cambridge, California, and India as sole architect of Project Sapphire, its ground-up rewrite in C# and .NET featuring a stateless server data provider, multithreaded .NET API, and extensible desktop client.
+                      </p>
+                      <p>
+                        Seeing gaps in the workflow, I built a desktop-alert add-in and an instant-messaging add-in on my own time. To ship IM without touching the server, I piggybacked on the existing notification infrastructure. Both shipped as marquee features and directly helped win deals.
+                      </p>
+                    </div>
+                  )}
+                  {row.slug === 'origin' && (
+                    <div class="log-row__prose prose">
+                      <p>
+                        Tray E-Mail was a little freeware Visual Basic app that put POP3 email alerts in the Windows system tray. It caught on so fast that it effectively DDoSed my college’s network, which was down for almost two days. Oops. An unforgettable introduction to shipping software.
+                      </p>
+                      <a class="text-link" href="/projects#bettasoft">See the shareware &amp; freeware</a>
+                    </div>
+                  )}
+                  {row.media && <TimelineMedia kind={row.media} />}
+                  {row.size !== 'feature' && !row.media && (
+                    <>
+                      {row.description && <p class="log-row__description">{row.description}</p>}
+                      {row.links &&
+                        row.links.length > 0 &&
+                        (() => {
+                          const links = row.links.map((link) => (
+                            <a
+                              class="text-link"
+                              href={link.url}
+                              data-arrow={link.url.startsWith('#') ? 'down' : undefined}
+                              target={link.url.startsWith('http') ? '_blank' : undefined}
+                              rel={link.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+                            >
+                              {link.label}
+                            </a>
+                          ));
+                          return row.links.length > 1 ? <div class="log-row__links">{links}</div> : links;
+                        })()}
+                      {row.slug === 'github-dev' && (
+                        <div class="remote-strip">
+                          <span class="keycap" aria-hidden="true">.</span>
+                          <div>
+                            <strong>Press <kbd>.</kbd> on any GitHub repository.</strong>
+                            <p>
+                              It opens right in your browser, in github.dev. Try it on the source code for this site.
+                            </p>
+                          </div>
+                          <a
+                            class="text-link"
+                            href="https://github.dev/eamodio/eamodio.github.io"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            Open this site in github.dev
+                          </a>
+                        </div>
+                      )}
+                    </>
+                  )}
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        {
+          olderCount > 0 && (
+            <div class="log-more" data-log-more hidden>
+              <button type="button" class="button ghost" data-log-expand>
+                <span>Show earlier history (<span data-log-older-count>{olderCount}</span> more commits)</span>
+                <span aria-hidden="true">↓</span>
+              </button>
+            </div>
+          )
+        }
+      </ea-story-log>
+    </section>
+
+  <script id="log-data" type="application/json" set:html={JSON.stringify(graphEntries).replace(/</g, '\\u003c')}></script>
+  <script id="log-branches" type="application/json" set:html={JSON.stringify(logBranches).replace(/</g, '\\u003c')}></script>
+<script>
+  import './blame-line';
+  import './story-log';
+
+  const graph = document.querySelector('ea-story-log');
+  const branchesData = document.getElementById('log-branches');
+  const entriesData = document.getElementById('log-data');
+  if (graph && branchesData) {
+    try {
+      graph.branches = JSON.parse(branchesData.textContent || '[]');
+    } catch (e) {
+      console.error('Failed to parse branches data', e);
+    }
+  }
+  if (graph && entriesData) {
+    try {
+      graph.entries = JSON.parse(entriesData.textContent || '[]');
+    } catch (e) {
+      console.error('Failed to parse log entries data', e);
+    }
+  }
+</script>
