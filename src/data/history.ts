@@ -94,7 +94,7 @@ export const flagshipWork: FlagshipWorkItem[] = [
 			alt: 'GitLens Commit Graph in VS Code, showing connected branches, commits, and their authors',
 		},
 		links: [
-			{ label: 'Read more', url: '/#log-gitlens-10-years' },
+			{ label: 'Read the case study', url: '/projects/gitlens' },
 			{ label: 'Explore GitLens', url: gitlens.url },
 			{ label: 'Source on GitHub', url: gitlens.source },
 		],

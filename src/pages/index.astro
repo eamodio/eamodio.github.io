@@ -18,7 +18,7 @@ const featuredFlagship = flagshipWork
     name: item.name,
     kind: item.kind,
     description: item.description,
-    url: `/projects#${item.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+    url: item.name === 'GitLens' ? '/projects/gitlens' : `/projects#${item.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
   }));
 const featuredProjects = [
   ...featuredFlagship,

@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../../layouts/base-layout.astro';
+import { gitlens } from '../../data/site';
+import '../../styles/archive.css';
+---
+
+<BaseLayout
+	title="GitLens — Eric Amodio"
+	description={`Ten years building GitLens: from an August 2016 solo VS Code side project to ${gitlens.installs} installs, living on both sides of the VS Code API, and rebuilding the Commit Graph in Lit.`}
+>
+	<main id="main" class="subpage-main shell section-space">
+		<header class="archive-heading">
+			<nav class="page-breadcrumb" aria-label="Breadcrumb">
+				<a class="back-link" href="/projects">Projects</a>
+				<span class="page-breadcrumb__sep" aria-hidden="true">/</span>
+				<span aria-current="page">GitLens</span>
+			</nav>
+			<h1 class="page-title">Make history legible<br /><em>without leaving the code.</em></h1>
+			<p class="prose">
+				I started GitLens in August 2016 as a solo side project to answer one question: why did this code change? Over five years of nights and weekends it grew to nearly 12M installs in VS Code. After GitKraken acquired it in October 2021 and I joined as CTO, I stayed hands-on through December 2026 — scaling it past {gitlens.installs} installs with a dedicated team, shipping accounts and subscriptions, virtual repositories, Visual History, Launchpad, Cloud Patches, and a ground-up Lit Commit Graph.
+			</p>
+		</header>
+		<nav class="archive-jumps" aria-label="Case study sections">
+			<a href="#solo-to-scale">Solo to scale <span aria-hidden="true">↓</span></a>
+			<a href="#graph-and-scale">GitKraken &amp; the graph <span aria-hidden="true">↓</span></a>
+			<a href="#architecture">Under the surface <span aria-hidden="true">↓</span></a>
+		</nav>
+		<section id="solo-to-scale" class="archive-section" aria-labelledby="solo-title">
+			<div class="case-intro">
+				<div>
+					<p class="eyebrow">Aug 2016–Oct 2021 · Solo to ~12M installs</p>
+					<h2 id="solo-title" class="section-title">Solo to scale</h2>
+				</div>
+				<div>
+					<p>
+						At ion, I was the team’s resident Git helper and always learned unfamiliar codebases by digging through their history. When VS Code opened its extensibility API in 2016, I hacked together a quick CodeLens proof of concept for inline blame (53bebc8, August 8, 2016) and kept iterating on nights and weekends for five years — growing through gutter heatmaps, a custom virtual filesystem, rich sidebar views, guided Git commands, an Interactive Rebase Editor, and rich GitHub integration, reaching nearly 12M installs before the acquisition. Along the way, I wrote about turning blame from finger-pointing into everyday context in{' '}
+						<a class="text-link" href="/blog/its-not-about-the-blame">It’s not (just) about the blame</a>.
+					</p>
+					<p>
+						Joining Microsoft’s VS Code team as a Principal Software Engineer in 2019 put me on both sides of the API boundary. Ideas I’d once hacked together in GitLens became public VS Code APIs: I brought GitLens’s File History into VS Code core as the extensible Timeline view, and architected the virtual filesystem foundations behind Remote Repositories so GitLens could later run in vscode.dev and github.dev without a local Git binary.
+					</p>
+				</div>
+			</div>
+			<div class="case-decisions">
+				<article>
+					<p class="mono">01 / Quiet context</p>
+					<h3>Show intent without cluttering the editor.</h3>
+					<p>
+						Inline blame only works if it stays out of the way. Getting the typography, truncation, and hover details right mattered as much as the Git queries underneath.
+					</p>
+				</article>
+				<article>
+					<p class="mono">02 / Both sides of the API</p>
+					<h3>Turn extension hacks into platform primitives.</h3>
+					<p>
+						Maintaining GitLens while working on VS Code meant pushing real-world needs upstream — from SCM and worktree APIs to virtual filesystems for remote and web editors.
+					</p>
+				</article>
+			</div>
+		</section>
+		<section id="graph-and-scale" class="archive-section" aria-labelledby="graph-title">
+			<div class="case-intro">
+				<div>
+					<p class="eyebrow">Oct 2021–Dec 2026 · GitKraken · ~12M → {gitlens.installs} installs</p>
+					<h2 id="graph-title" class="section-title">CTO &amp; the rebuilt graph</h2>
+				</div>
+				<div>
+					<p>
+						When GitKraken acquired GitLens in October 2021 and I joined as CTO, the job expanded from solo craft to building a product, business, and team around something millions of developers relied on daily. Through v12–v16 we refactored the core for virtual repositories and VS Code for Web, introduced GitLens+ accounts and subscriptions, overhauled onboarding and the Home view, and shipped Visual File History (later Visual History), Worktrees, the first Commit Graph, Cloud Patches, Launchpad, Inspect, and deep integrations across GitHub, GitLab, Bitbucket, Azure DevOps, Jira, and Linear — while keeping the MIT-licensed core intact.
+					</p>
+					<p>
+						Through v17–v19 and over the 2025 holiday break as we prototyped Kepler, I pulled nine years of hardened GitLens internals into host-agnostic shared packages and rebuilt the Commit Graph twice. An earlier effort to extract GitKraken Desktop’s React graph had taken months; my first React prototype beat it in days, and I still threw it away to rebuild in Lit — cutting memory by ~80% and making the Commit Graph GitLens’s primary surface, paired with Commit Composer, Automatic Rebase, AI conflict resolution, Stacked PRs, Review Sessions, Repository Health, GitKraken MCP, and live multi-agent visibility. (I wrote the full story in{' '}
+						<a class="text-link" href="/blog/the-holiday-break-that-changed-how-i-build">The holiday break that changed how I build</a>.)
+					</p>
+				</div>
+			</div>
+			<figure class="case-media">
+				<ea-image-lens lightbox caption="GitLens Commit Graph">
+					<a
+						href="/assets/gitlens-graph.webp"
+						aria-label="Open the GitLens Commit Graph screenshot at full size"
+					>
+						<img
+							src="/assets/gitlens-graph.webp"
+							alt="GitLens Commit Graph in VS Code, showing connected branches, commits, and their authors"
+							width="1193"
+							height="744"
+							loading="lazy"
+						/>
+					</a>
+				</ea-image-lens>
+				<figcaption>
+					The rebuilt Lit Commit Graph in VS Code: branches, worktrees, and live agent sessions in one fast view.
+				</figcaption>
+			</figure>
+			<div class="case-decisions">
+				<article>
+					<p class="mono">01 / Shared core</p>
+					<h3>Extract nine years of internals cleanly.</h3>
+					<p>
+						Pulling GitLens’s Git engine into host-agnostic packages tightened contracts and error handling so both GitLens and Kepler could share one battle-tested core.
+					</p>
+				</article>
+				<article>
+					<p class="mono">02 / Rewrite for the runtime</p>
+					<h3>Ditch React bridging to cut ~80% memory.</h3>
+					<p>
+						Throwing away a working React prototype to rebuild the Commit Graph as a native Lit web component eliminated framework overhead and unlocked smoother updates on large repos.
+					</p>
+				</article>
+				<article>
+					<p class="mono">03 / Keep judgment human</p>
+					<h3>Automate the mechanics, not the review.</h3>
+					<p>
+						Worktree isolation, Commit Composer, interactive rebase, and conflict tooling were designed to handle sprawling parallel diffs while keeping review and intent with the developer.
+					</p>
+				</article>
+			</div>
+			<div id="architecture" class="case-architecture">
+				<div class="case-architecture__head">
+					<p class="eyebrow">Architecture &amp; ecosystem</p>
+					<h3>Under the surface.</h3>
+				</div>
+				<div class="case-architecture__body">
+					<p>
+						Built in TypeScript on the VS Code Extension API, GitLens paired lightweight native decorations, CodeLens, and tree views with Lit webviews powering the Commit Graph, Commit Composer, and inspection surfaces.
+					</p>
+					<p>
+						A multi-host Git abstraction decoupled the UI from local CLI execution, bridging virtual filesystem providers and remote APIs across GitHub, GitLab, Bitbucket, and Azure DevOps so desktop, SSH/WSL/containers, and browser editors shared one architecture.
+					</p>
+					<p>
+						Through my decade on the project, I kept the core MIT-licensed so everyday blame, history, and diff workflows stayed open alongside GitKraken’s commercial tooling. GitLens is now owned and maintained by GitKraken.
+					</p>
+					<p class="mono case-stack">
+						TypeScript · VS Code Extension API · Lit · Webviews · Git · Virtual Filesystems · GitHub / GitLab / Bitbucket / Azure DevOps
+					</p>
+				</div>
+			</div>
+			<p class="case-source">
+				<a class="text-link" href={gitlens.url} target="_blank" rel="noopener noreferrer">Explore GitLens</a> ·{' '}
+				<a
+					class="text-link"
+					href="https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens"
+					target="_blank"
+					rel="noopener noreferrer">Install in VS Code</a
+				> ·{' '}
+				<a class="text-link" href={gitlens.source} target="_blank" rel="noopener noreferrer">Source on GitHub</a> ·{' '}
+				<a class="text-link" href="https://gitlens.amod.io/" target="_blank" rel="noopener noreferrer">gitlens.amod.io</a>
+			</p>
+		</section>
+	</main>
+	<script>
+		import '../../components/image-lens';
+	</script>
+</BaseLayout>

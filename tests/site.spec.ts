@@ -143,6 +143,11 @@ test('essential content and mobile navigation work without JavaScript', async ({
 	await expect(page.locator('#quivio')).toContainText('Led product, engineering, and UX');
 	await expect(page.locator('.case-architecture')).toBeVisible();
 	await expect(page.locator('.case-architecture')).toContainText('authoring application');
+	await page.goto('/projects/gitlens');
+	await expect(page.locator('#solo-to-scale')).toContainText('Solo to scale');
+	await expect(page.locator('#graph-and-scale')).toContainText('CTO & the rebuilt graph');
+	await expect(page.locator('#architecture')).toBeVisible();
+	await expect(page.locator('#architecture')).toContainText('VS Code Extension API');
 	await context.close();
 });
 
@@ -262,7 +267,7 @@ test('section navigation follows scrolling and preserves reduced-motion preferen
 				element instanceof HTMLElement ? element.style.getPropertyValue('--mountain-fade') : '',
 			),
 	).toBe('0');
-	for (const route of ['/projects', '/projects/ion']) {
+	for (const route of ['/projects', '/projects/gitlens', '/projects/ion']) {
 		await page.goto(route);
 		await expect(nav.getByRole('link', { name: 'Projects', exact: true })).toHaveAttribute('aria-current', 'page');
 		await expect(nav.locator('[aria-current]')).toHaveCount(1);
@@ -289,13 +294,27 @@ test('conversation archive and Marvin work from the keyboard', async ({ page }) 
 });
 
 for (const colorScheme of ['dark', 'light'] as const) {
-	test(`projects page and case study fit mobile and desktop in ${colorScheme}`, async ({ page, request }) => {
+	test(`projects page and case studies fit mobile and desktop in ${colorScheme}`, async ({ page, request }) => {
 		await page.emulateMedia({ colorScheme });
+		const errors: string[] = [];
+		page.on('pageerror', error => errors.push(error.message));
+		page.on('console', msg => {
+			if (msg.type() === 'error') errors.push(msg.text());
+		});
 		for (const width of [320, 1440]) {
 			await page.setViewportSize({ width, height: 900 });
-			for (const route of ['/projects', '/projects/ion']) {
-				await page.goto(route);
+			for (const route of ['/projects', '/projects/gitlens', '/projects/ion']) {
+				const response = await page.goto(route);
+				expect(response?.status()).toBe(200);
 				expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+				const headingLevels = await page
+					.locator('main h1, main h2, main h3, main h4, main h5, main h6')
+					.evaluateAll(headings => headings.map(heading => Number(heading.tagName.slice(1))));
+				expect(headingLevels.filter(level => level === 1)).toHaveLength(1);
+				expect(headingLevels[0]).toBe(1);
+				for (let index = 1; index < headingLevels.length; index++) {
+					expect(headingLevels[index]).toBeLessThanOrEqual(headingLevels[index - 1]! + 1);
+				}
 				for (const href of await page
 					.locator('main a[href^="#"]')
 					.evaluateAll(links => links.map(link => link.getAttribute('href')!))) {
@@ -303,6 +322,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
 				}
 			}
 		}
+		expect(errors).toEqual([]);
 		const video = page.locator('video');
 		await expect(video).toHaveAttribute('preload', 'none');
 		expect(await video.evaluate((element: HTMLVideoElement) => element.paused)).toBe(true);
@@ -510,6 +530,7 @@ test('blog index lists published posts, omits drafts, navigates cleanly, and fit
 test('subpages render breadcrumbs with aria-current and working parent links', async ({ page }) => {
 	const cases = [
 		{ route: '/projects', current: 'Projects', parentLabel: 'Home', parentUrl: /\/#projects$/ },
+		{ route: '/projects/gitlens', current: 'GitLens', parentLabel: 'Projects', parentUrl: /\/projects$/ },
 		{ route: '/projects/ion', current: 'ion interactive', parentLabel: 'Projects', parentUrl: /\/projects$/ },
 		{ route: '/blog', current: 'Writing', parentLabel: 'Home', parentUrl: /\/#writing$/ },
 		{
@@ -578,7 +599,7 @@ test('CodeStream and ion feature chapters and homepage projects spotlight render
 
 	const spotlight = page.locator('section#projects');
 	await expect(spotlight.locator('.project-card[href="/projects#kepler"]')).toBeVisible();
-	await expect(spotlight.locator('.project-card[href="/projects#gitlens"]')).toBeVisible();
+	await expect(spotlight.locator('.project-card[href="/projects/gitlens"]')).toBeVisible();
 	await expect(spotlight.locator('.project-card[href="/projects/ion"]')).toBeVisible();
 	await expect(spotlight.locator('.project-card[href="/projects#open-source"]')).toBeVisible();
 	const allProjectsLink = spotlight.locator('.projects-head a[href="/projects"]');

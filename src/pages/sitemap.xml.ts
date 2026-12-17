@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 
-const STATIC_ROUTES = ['/', '/projects', '/projects/ion', '/blog'] as const;
+const STATIC_ROUTES = ['/', '/projects', '/projects/gitlens', '/projects/ion', '/blog'] as const;
 
 function escapeXml(value: string): string {
 	return value

@@ -136,7 +136,9 @@
 		background-color 0.24s var(--ease-out),
 		box-shadow 0.24s var(--ease-out);
 }
-.archive-feature[id] {
+.archive-feature[id],
+.archive-section[id],
+.case-architecture[id] {
 	scroll-margin-top: 96px;
 }
 .archive-feature:hover,
@@ -391,7 +393,8 @@ a.archive-feature:focus-visible .text-link::after {
 	font-size: 23px;
 	margin-bottom: 16px;
 }
-#quivio .case-decisions {
+#quivio .case-decisions,
+#graph-and-scale .case-decisions {
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .archive-section .case-source {
@@ -465,7 +468,8 @@ a.archive-feature:focus-visible .text-link::after {
 	.archive-feature,
 	.case-intro,
 	.case-decisions,
-	#quivio .case-decisions {
+	#quivio .case-decisions,
+	#graph-and-scale .case-decisions {
 		grid-template-columns: 1fr;
 		gap: 28px;
 	}
