@@ -114,7 +114,7 @@ test('essential content and mobile navigation work without JavaScript', async ({
 	await expect(page.locator('#talks')).toContainText('Talks, podcasts & interviews');
 	await expect(page.locator('#talks')).toContainText('It Shipped That Way');
 	await expect(page.locator('.log-row')).toHaveCount(logRows.length);
-	await expect(page.locator('#log-now')).toContainText('Exploring what’s next.');
+	await expect(page.locator('#log-now')).toContainText(logRows[0]!.title);
 	await expect(page.locator('#log-gitkraken')).toContainText('Our job is not to write code.');
 	await expect(page.locator('#agentic-story')).toContainText('The holiday break that changed how I build');
 	await page.locator('.mobile-menu-fallback summary').click();
