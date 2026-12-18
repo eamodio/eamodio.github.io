@@ -144,8 +144,8 @@ test('essential content and mobile navigation work without JavaScript', async ({
 	await expect(page.locator('.case-architecture')).toBeVisible();
 	await expect(page.locator('.case-architecture')).toContainText('authoring application');
 	await page.goto('/projects/kepler');
-	await expect(page.locator('#why-kepler')).toContainText('Why build a new surface');
-	await expect(page.locator('#shared-foundation')).toContainText('Shared foundation, new pace');
+	await expect(page.locator('#why-kepler')).toContainText('Beyond chat wrappers');
+	await expect(page.locator('#shared-foundation')).toContainText('Built to supervise at scale');
 	await expect(page.locator('#architecture')).toBeVisible();
 	await expect(page.locator('#architecture')).toContainText('Shared GitLens Core');
 	await page.goto('/projects/gitlens');
