@@ -240,7 +240,8 @@ export class SiteMenu extends BaseElement {
 	}
 
 	override render() {
-		const home = location.pathname === '/' ? '' : '/';
+		const onHome = location.pathname === '/';
+		const home = onHome ? '' : '/';
 		return html` <button
 				type="button"
 				class="trigger"
@@ -273,7 +274,7 @@ export class SiteMenu extends BaseElement {
 						${navLinks.map(
 							link => html`
 								<a
-									href=${`${home}${link.hash}`}
+									href=${onHome ? link.hash : (link.page ?? `${home}${link.hash}`)}
 									aria-current=${
 										link.page &&
 										(location.pathname === link.page ||

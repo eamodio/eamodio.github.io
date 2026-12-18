@@ -6,6 +6,7 @@ const pathname = Astro.url.pathname;
 const onHome = pathname === '/';
 const home = onHome ? '' : '/';
 const primaryLinks = navLinks.filter(link => !link.isContact);
+const hrefFor = (link: (typeof navLinks)[number]) => (onHome ? link.hash : (link.page ?? `/${link.hash}`));
 ---
 
 <header class="site-header">
@@ -15,7 +16,7 @@ const primaryLinks = navLinks.filter(link => !link.isContact);
       {
         primaryLinks.map(link => (
           <a
-            href={`${home}${link.hash}`}
+            href={hrefFor(link)}
             data-section={link.section}
             aria-current={link.page && (pathname === link.page || pathname.startsWith(`${link.page}/`)) ? 'page' : undefined}
           >
@@ -113,7 +114,7 @@ const primaryLinks = navLinks.filter(link => !link.isContact);
         <details class="mobile-menu-fallback">
           <summary>Menu</summary>
           <nav aria-label="Mobile navigation">
-            {navLinks.map(link => <a href={`${home}${link.hash}`}>{link.label}</a>)}
+            {navLinks.map(link => <a href={hrefFor(link)}>{link.label}</a>)}
             {
               socialLinks.map((link) => (
                 <a

@@ -145,6 +145,11 @@ export class BlameLine extends BaseElement {
 					visibility 0s linear 140ms;
 			}
 
+			.blame__card[data-placement='above'] {
+				transform-origin: 24px bottom;
+				transform: translateY(6px) scale(0.96);
+			}
+
 			.blame__card::before {
 				content: '';
 				position: absolute;
@@ -154,7 +159,12 @@ export class BlameLine extends BaseElement {
 				height: 14px;
 			}
 
-			.blame__card--open {
+			.blame__card[data-placement='above']::before {
+				top: auto;
+				bottom: -14px;
+			}
+
+			.blame__card.blame__card--open {
 				opacity: 1;
 				visibility: visible;
 				transform: translateY(0) scale(1);
@@ -170,6 +180,7 @@ export class BlameLine extends BaseElement {
 				.blame__trigger,
 				.blame__message,
 				.blame__card,
+				.blame__card[data-placement='above'],
 				.blame__card--open,
 				.blame__card-link,
 				.blame__card-link::after {
@@ -317,6 +328,9 @@ export class BlameLine extends BaseElement {
 	@state()
 	private cardTop: number | null = null;
 
+	@state()
+	private cardPlacement: 'below' | 'above' = 'below';
+
 	private static _nextId = 0;
 	private readonly _cardId = `blame-card-${++BlameLine._nextId}`;
 	private _activeCleanup: (() => void) | undefined;
@@ -324,6 +338,9 @@ export class BlameLine extends BaseElement {
 	private _closeTimer: number | undefined;
 	private _focusAt = 0;
 	private _openScrollY = 0;
+	private _anchorBottom: number | undefined;
+	private _hasExplicitOffsetX = false;
+	private _positioned = false;
 	private _suppressFocusOpen = false;
 	private _pointerDown = false;
 	private _pointerInCard = false;
@@ -337,9 +354,22 @@ export class BlameLine extends BaseElement {
 		super.disconnectedCallback();
 	}
 
+	protected override willUpdate(changed: PropertyValues): void {
+		if (changed.has('open') && this.open) {
+			this._positioned = this.positionCard();
+		}
+	}
+
 	protected override updated(changed: PropertyValues): void {
 		if (changed.has('open')) {
 			this.syncActiveListeners();
+			if (this.open && !this._positioned) {
+				this._positioned = this.positionCard();
+			} else if (!this.open) {
+				this._positioned = false;
+				this._anchorBottom = undefined;
+				this._hasExplicitOffsetX = false;
+			}
 		}
 	}
 
@@ -353,7 +383,10 @@ export class BlameLine extends BaseElement {
 		const minLeft = 16 - hostRect.left;
 		const maxLeft = window.innerWidth - 16 - cardWidth - hostRect.left;
 		this.cardOffsetX = Math.round(Math.min(Math.max(rawLeft, minLeft), maxLeft));
+		this._hasExplicitOffsetX = true;
+		this._anchorBottom = anchorBottom;
 		this.cardTop = anchorBottom != null ? Math.round(anchorBottom - hostRect.top + 8) : null;
+		this.cardPlacement = 'below';
 		this._openScrollY = window.scrollY;
 		this.open = true;
 		this.syncActiveListeners();
@@ -404,9 +437,11 @@ export class BlameLine extends BaseElement {
 				}
 			});
 			window.addEventListener('scroll', this.handleScroll, { passive: true });
+			window.addEventListener('resize', this.handleResize, { passive: true });
 			this._activeCleanup = () => {
 				disposeDismiss();
 				window.removeEventListener('scroll', this.handleScroll);
+				window.removeEventListener('resize', this.handleResize);
 			};
 		} else if (!active && this._activeCleanup) {
 			this._activeCleanup();
@@ -432,6 +467,56 @@ export class BlameLine extends BaseElement {
 		this.clearHoverTimer();
 		this.clearCloseTimer();
 	}
+
+	private positionCard(): boolean {
+		const blame = this.shadowRoot?.querySelector<HTMLElement>('.blame');
+		const trigger = this.shadowRoot?.querySelector<HTMLElement>('.blame__trigger');
+		const card = this.shadowRoot?.querySelector<HTMLElement>('.blame__card');
+		if (!blame || !trigger || !card) return false;
+
+		const blameRect = blame.getBoundingClientRect();
+		const triggerRect = trigger.getBoundingClientRect();
+		const cardHeight = card.offsetHeight;
+		if (cardHeight <= 0) return false;
+
+		const edgeMargin = 12;
+		const gap = 8;
+		const viewportBottomLimit = window.innerHeight - edgeMargin;
+		const belowTop = (this._anchorBottom ?? triggerRect.bottom) + gap;
+
+		if (this._anchorBottom == null && triggerRect.bottom + 16 + cardHeight <= viewportBottomLimit) {
+			this.cardPlacement = 'below';
+			this.cardTop = null;
+		} else if (belowTop + cardHeight <= viewportBottomLimit) {
+			this.cardPlacement = 'below';
+			this.cardTop = Math.round(belowTop - blameRect.top);
+		} else if (triggerRect.top - cardHeight - gap >= edgeMargin) {
+			this.cardPlacement = 'above';
+			this.cardTop = Math.round(triggerRect.top - cardHeight - gap - blameRect.top);
+		} else {
+			this.cardPlacement = 'below';
+			const maxViewportTop = Math.max(edgeMargin, window.innerHeight - cardHeight - edgeMargin);
+			const clampedViewportTop = Math.min(Math.max(belowTop, edgeMargin), maxViewportTop);
+			this.cardTop = Math.round(clampedViewportTop - blameRect.top);
+		}
+
+		const cardWidth = card.offsetWidth;
+		if (cardWidth > 0) {
+			const minLeft = 16 - blameRect.left;
+			const maxLeft = Math.max(minLeft, window.innerWidth - 16 - cardWidth - blameRect.left);
+			const baseOffset = this._hasExplicitOffsetX && this.cardOffsetX != null ? this.cardOffsetX : 0;
+			const clampedLeft = Math.round(Math.min(Math.max(baseOffset, minLeft), maxLeft));
+			this.cardOffsetX = !this._hasExplicitOffsetX && clampedLeft === 0 ? null : clampedLeft;
+		}
+
+		return true;
+	}
+
+	private handleResize = (): void => {
+		if (!this.open) return;
+		this._anchorBottom = undefined;
+		this.positionCard();
+	};
 
 	private handleScroll = (): void => {
 		if (performance.now() - this._focusAt < 150) return;
@@ -459,8 +544,11 @@ export class BlameLine extends BaseElement {
 		this._pointerDown = false;
 		if (!this.open) {
 			this.clearTimers();
+			this._hasExplicitOffsetX = false;
+			this._anchorBottom = undefined;
 			this.cardOffsetX = null;
 			this.cardTop = null;
+			this.cardPlacement = 'below';
 			this._openScrollY = window.scrollY;
 		}
 		this.open = !this.open;
@@ -497,8 +585,11 @@ export class BlameLine extends BaseElement {
 		if (this._pointerDown || performance.now() - this._lastPointerUp < 100) return;
 		this.clearTimers();
 		this._focusAt = performance.now();
+		this._hasExplicitOffsetX = false;
+		this._anchorBottom = undefined;
 		this.cardOffsetX = null;
 		this.cardTop = null;
+		this.cardPlacement = 'below';
 		this._openScrollY = window.scrollY;
 		this.open = true;
 	};
@@ -532,6 +623,7 @@ export class BlameLine extends BaseElement {
 			<div
 				id=${this._cardId}
 				class="blame__card ${this.open ? 'blame__card--open' : ''}"
+				data-placement=${this.cardPlacement === 'above' ? 'above' : nothing}
 				?inert=${!this.open}
 				aria-hidden=${!this.open}
 				style=${cardStyle || nothing}

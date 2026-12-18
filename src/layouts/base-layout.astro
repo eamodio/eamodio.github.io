@@ -13,6 +13,7 @@ export interface Props {
   imageHeight?: number;
   canonical?: string;
   article?: boolean;
+  noindex?: boolean;
 }
 const defaultDescription =
   'Eric Amodio, creator of GitLens, CTO at GitKraken, and a builder of tools that help developers understand their code.';
@@ -26,6 +27,7 @@ const {
   imageHeight = image === defaultImage ? 630 : undefined,
   canonical,
   article = false,
+  noindex = false,
 } = Astro.props;
 const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL(image, Astro.site);
@@ -67,7 +69,7 @@ const personSchema = isHome
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={canonicalURL} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonicalURL} />}
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary" />
     {personSchema && <script type="application/ld+json" set:html={JSON.stringify(personSchema).replace(/</g, '\\u003c')} />}
     <meta name="generator" content={Astro.generator} />
