@@ -443,7 +443,7 @@ a.archive-feature:focus-visible .text-link::after {
 }
 .case-stats dd {
 	margin: 0;
-	font: 600 20px / 1.2 var(--font-family-display);
+	font: 600 clamp(15px, 1.8vw, 19px) / 1.25 var(--font-family-headings);
 	color: var(--base-text);
 }
 .case-inline-link {
@@ -496,8 +496,6 @@ a.archive-feature:focus-visible .text-link::after {
 	font-size: 23px;
 	margin-bottom: 16px;
 }
-#quivio .case-decisions,
-#graph-and-scale .case-decisions,
 .case-decisions--three {
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -578,8 +576,6 @@ a.archive-feature:focus-visible .text-link::after {
 	.archive-feature,
 	.case-intro,
 	.case-decisions,
-	#quivio .case-decisions,
-	#graph-and-scale .case-decisions,
 	.case-decisions--three {
 		grid-template-columns: 1fr;
 		gap: 28px;
@@ -616,5 +612,19 @@ a.archive-feature:focus-visible .text-link::after {
 	}
 	.case-hero-backdrop img {
 		opacity: 0.22;
+	}
+	:root[data-theme='light'] .case-hero-backdrop img {
+		opacity: 0.13;
+	}
+}
+@media (max-width: 47.999rem) and (prefers-color-scheme: light) {
+	:root:not([data-theme]) .case-hero-backdrop img {
+		opacity: 0.13;
+	}
+}
+@media (max-width: 26rem) {
+	.case-stats {
+		grid-template-columns: 1fr;
+		gap: 14px;
 	}
 }

@@ -24,54 +24,54 @@ import '../../styles/archive.css';
 				<span class="page-breadcrumb__sep" aria-hidden="true">/</span>
 				<span aria-current="page">Kepler</span>
 			</nav>
-			<h1 class="page-title">A delivery engine<br /><em>for parallel agents.</em></h1>
+			<h1 class="page-title">Steer parallel agents<br /><em>without losing the thread.</em></h1>
 			<p class="prose">
-				Most agentic dev tools stop at wrapping a chat pane around a Git worktree. Kepler was built from scratch at GitKraken for what actually breaks when you run many coding agents at once: owning the full loop from issue to multi-repo worktree to PR merge on nine years of GitLens Git infrastructure, with live agents plotted inside the Commit Graph and the same UI reachable from desktop, browser, or phone.
+				Most agentic dev tools stop at wrapping a chat pane around a Git worktree. At GitKraken, we started building Kepler for what actually breaks when you run many coding agents at once: owning the full loop from issue to multi-repo worktree to pull request, with live agents inside the Commit Graph and the same interface reachable from desktop, browser, or phone.
 			</p>
 		</header>
 		<nav class="archive-jumps" aria-label="Case study sections">
 			<a href="#why-kepler">Beyond chat wrappers <span aria-hidden="true">↓</span></a>
-			<a href="#shared-foundation">Built to supervise <span aria-hidden="true">↓</span></a>
+			<a href="#shared-foundation">Built to supervise at scale <span aria-hidden="true">↓</span></a>
 			<a href="#architecture">Under the surface <span aria-hidden="true">↓</span></a>
 		</nav>
 		<section id="why-kepler" class="archive-section" aria-labelledby="why-title">
 			<div class="case-intro">
 				<div>
-					<p class="eyebrow">2026 · GitKraken</p>
+					<p class="eyebrow">Dec 2025–present · GitKraken</p>
 					<h2 id="why-title" class="section-title">Beyond chat wrappers</h2>
 					<dl class="case-stats">
 						<div>
 							<dt class="mono">Agents</dt>
-							<dd>9+ CLIs &amp; custom</dd>
+							<dd>9+ CLIs</dd>
 						</div>
 						<div>
 							<dt class="mono">Surfaces</dt>
-							<dd>Desktop, web &amp; phone</dd>
+							<dd>Desktop, web &amp; mobile</dd>
 						</div>
 					</dl>
 				</div>
 				<div>
 					<p>
-						Once you’re running five or ten coding agents in parallel, the bottleneck isn’t launching another terminal tab — it’s supervision. Thin ADE wrappers hand you a pile of chat panes and leave you juggling branches, stale worktrees, rate limits, and PR reviews by hand.
+						Once you’re running five or ten coding agents in parallel, the bottleneck isn’t launching another terminal tab — it’s supervision. Thin agentic wrappers hand you a pile of chat panes and leave you juggling branches, stale worktrees, rate limits, and pull requests by hand.
 					</p>
 					<p>
-						Kepler treats the entire delivery loop as one first-class object: a Task that binds multi-repo Git worktrees, parallel agent sessions (side-by-side in a Session Grid), live diffs, notes, and attached issues or PRs. A dedicated Todo view pulls in the pull requests and issues waiting on you across GitHub, GitLab, Bitbucket, Azure DevOps, Jira, Linear, Trello, and Asana so you can spin them straight into tasks, review and merge PRs in place, see live agents plotted inside a repository’s Commit Graph, and automate recurring work with scheduled or event-driven Automations.
+						Kepler centers the whole loop on a single unit: a task that binds multi-repo Git worktrees, parallel agent sessions (side-by-side in a session grid), live diffs, notes, and attached issues or PRs. A dedicated Todo view pulls waiting PRs and issues from your Git hosts and trackers straight into tasks, so you can review and merge in place, see live agents plotted inside a repo’s Commit Graph, and kick off recurring work with scheduled or event-driven automations.
 					</p>
 				</div>
 			</div>
 			<div class="case-decisions">
 				<article>
-					<p class="mono">01 / ACP &amp; terminal mode</p>
+					<p class="mono">01 / Structured chat &amp; terminal mode</p>
 					<h3>One surface across every agent CLI.</h3>
 					<p>
-						Runs Claude Code, Codex, Copilot, Cursor, Antigravity, OpenCode, Pi, Auggie, Grok Build, and custom agents as structured ACP chat or in a real embedded terminal — floating permission, question, and plan cards over terminal sessions and adopting sessions started outside Kepler.
+						Runs Claude Code, Codex, Copilot, Cursor, and custom agents either via ACP (Agent Client Protocol) structured chat or in an embedded terminal — floating permission, question, and plan cards over terminals and adopting sessions started outside Kepler.
 					</p>
 				</article>
 				<article>
 					<p class="mono">02 / Remote machines &amp; Remote Access</p>
 					<h3>Walk away without losing the thread.</h3>
 					<p>
-						Run agents on remote dev machines over SSH or WSL with a unified supervisor, and reach your live workspace from any browser or phone (designed for touch, not shrunk desktop) while transcripts stream over WebSocket.
+						Run agents on remote dev machines over SSH or WSL with a unified supervisor, and check in from any browser or phone (built for touch, not shrunk desktop) while transcripts stream over WebSocket.
 					</p>
 				</article>
 			</div>
@@ -79,12 +79,12 @@ import '../../styles/archive.css';
 		<section id="shared-foundation" class="archive-section" aria-labelledby="foundation-title">
 			<div class="case-intro">
 				<div>
-					<p class="eyebrow">Dec 2025–2026 · Architecture</p>
+					<p class="eyebrow">Architecture &amp; supervision</p>
 					<h2 id="foundation-title" class="section-title">Built to supervise at scale</h2>
 					<dl class="case-stats">
 						<div>
-							<dt class="mono">Shared core</dt>
-							<dd>9-year Git engine</dd>
+							<dt class="mono">Core</dt>
+							<dd>Shared GitLens</dd>
 						</div>
 						<div>
 							<dt class="mono">Lit graph</dt>
@@ -94,13 +94,13 @@ import '../../styles/archive.css';
 				</div>
 				<div>
 					<p>
-						Instead of re-implementing fragile Git wrappers from scratch, I started over the 2025 holiday break by pulling nine years of hardened GitLens internals into host-agnostic shared packages — then rebuilt the Commit Graph in Lit (~80% less memory than our earlier React graph) so both GitLens and Kepler share one fast engine.
-					</p>
-					<p>
-						Around that core we built a highly configurable Dashboard — an attention-first Tasks inbox (surfacing agents waiting on permissions, questions, or unread finished turns) plus saved List, Board, and Agent Graph views with flexible multi-column grids of task and repository panels — alongside agent-to-agent inbox orchestration, Ask Kepler (which can control most of the app from views and settings to tasks and automations), Insights, per-task Budgets, and Usage Saver. We dogfooded Kepler on itself with parallel agents from the start — a shift I wrote about in <a
+						Instead of re-implementing fragile Git wrappers from scratch, I started over the 2025 holiday break by pulling nine years of hardened GitLens internals into host-agnostic packages — then rebuilt the Commit Graph in Lit (~80% less memory than our earlier React graph) so both products share one fast engine. I wrote about that turning point in <a
 							class="case-inline-link"
 							href="/blog/the-holiday-break-that-changed-how-i-build">The holiday break that changed how I build</a
 						>.
+					</p>
+					<p>
+						Around that core we built an attention-first Tasks inbox (surfacing agents waiting on permissions, questions, or unread finished turns), a configurable dashboard of List, Board, and Agent Graph views with multi-column task and repo panels, and a rich command palette with full-text search across tasks, files, and chat transcripts — dogfooding Kepler with parallel agents from day one.
 					</p>
 				</div>
 			</div>
@@ -121,21 +121,21 @@ import '../../styles/archive.css';
 					<p class="mono">01 / Seamless updates &amp; reloads</p>
 					<h3>Update the app without killing agents.</h3>
 					<p>
-						A decoupled background supervisor owns live agent sessions, so Kepler can update, restart, or reload its UI without interrupting active turns — and automatically recovers if an agent process crashes mid-turn.
+						A decoupled background supervisor owns live agent sessions, so Kepler can update, restart, or reload its UI without interrupting active turns — and recovers automatically if a process crashes mid-turn.
 					</p>
 				</article>
 				<article>
-					<p class="mono">02 / Orchestration &amp; Usage Saver</p>
-					<h3>Agent inbox, Ask Kepler, and rate limits.</h3>
+					<p class="mono">02 / Control at scale</p>
+					<h3>Orchestrate agents, not rate limits.</h3>
 					<p>
-						An agent-to-agent inbox coordinates parallel sessions, Ask Kepler sees your screen and controls most of the app, and Usage Saver, Insights, and Budgets keep rate limits and spend under control.
+						An agent-to-agent inbox coordinates parallel sessions, Ask Kepler controls most of the app from your current screen, and Usage Saver, Insights, and per-task budgets keep rate limits and runaway loops in check.
 					</p>
 				</article>
 				<article>
-					<p class="mono">03 / Repo &amp; dashboard depth</p>
-					<h3>Configurable panels on GitLens’s core.</h3>
+					<p class="mono">03 / Real Git &amp; code depth</p>
+					<h3>Built for real monorepos and PRs.</h3>
 					<p>
-						Arrange multi-column grids of task and repo panels backed by nine years of GitLens Git packages, the Lit Commit Graph with live agents inside repo history, unified Changes diffs, and rich Todo PR/issue feeds.
+						Unified diffs across desktop and phone, full file-tree browsing, direct editing, and inline comments straight to an agent — on diffs, unchanged files, or even outside the worktree — backed by live agents in repo history and automated branch sync.
 					</p>
 				</article>
 			</div>
@@ -146,10 +146,10 @@ import '../../styles/archive.css';
 				</div>
 				<div class="case-architecture__body">
 					<p>
-						Built in TypeScript as an Electron desktop app paired with a decoupled background supervisor and HTTP/WebSocket server serving the same React UI (compiled with Oxc) to remote browsers and phones, Kepler embeds the shared Lit Commit Graph on top of nine years of host-agnostic GitLens core packages.
+						Kepler is a TypeScript Electron desktop app paired with a decoupled background supervisor and HTTP/WebSocket server that serves the exact same React UI (compiled with Oxc) to remote browsers and phones, embedding the shared Lit Commit Graph and Shared GitLens Core packages.
 					</p>
 					<p>
-						That split lets UI reloads and app updates happen without dropping running agents, unifies ACP chat and embedded xterm terminal modes under one adapter layer, and brings worktree lifecycle hooks, .worktreeinclude bootstrapping, Ask Kepler, and MCP servers to local machines, WSL, and SSH remote environments.
+						Adapter layers unify ACP chat and embedded xterm terminals, while worktree lifecycle hooks, .worktreeinclude (copying gitignored config into fresh worktrees), and MCP servers keep local, WSL, and SSH remote environments consistent.
 					</p>
 					<p class="mono case-stack">
 						TypeScript · Electron · React · Oxc · Background Supervisor · Lit Commit Graph · Shared GitLens Core · HTTP / WebSockets · ACP &amp; xterm · MCP · SSH / WSL

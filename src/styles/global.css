@@ -690,15 +690,16 @@ ea-site-menu:not(:defined) {
 ea-theme-toggle:not(:defined) {
 	display: grid;
 	place-items: center;
-	width: 44px;
+	width: 40px;
 	height: 44px;
-	border: 1px solid var(--line);
-	border-radius: 50%;
-	color: var(--base-accent);
+	border: 0;
+	border-radius: 6px;
+	corner-shape: squircle;
+	color: var(--base-text);
 }
 .theme-toggle-fallback {
-	width: 20px;
-	height: 20px;
+	width: 19px;
+	height: 19px;
 }
 .theme-toggle-fallback .fallback-sun {
 	display: none;

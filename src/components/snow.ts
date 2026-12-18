@@ -1,5 +1,5 @@
 import { type PropertyValues, css, html, nothing } from 'lit';
-import { customElement, query, state } from 'lit/decorators.js';
+import { customElement, state } from 'lit/decorators.js';
 import { BaseElement } from './base/base-element.js';
 
 interface Snowflake {
@@ -53,8 +53,10 @@ function createFlake(width: number, height: number, fromTop = false): Snowflake 
 export class SnowOverlay extends BaseElement {
 	@state() private seasonal = false;
 	@state() private snowing = false;
-	@query('canvas') private canvas: HTMLCanvasElement | null | undefined;
+	private canvas: HTMLCanvasElement | null = null;
 	private ctx: CanvasRenderingContext2D | null = null;
+	private lightMedia: MediaQueryList | null = null;
+	private flakeColor = '#f2e8f7';
 	private flakes: Snowflake[] = [];
 	private rafId = 0;
 	private width = 0;
@@ -102,7 +104,7 @@ export class SnowOverlay extends BaseElement {
 				border-radius: 6px;
 				corner-shape: squircle;
 				color: var(--base-text);
-				opacity: 0.45;
+				opacity: 0.62;
 				transition:
 					background 0.2s,
 					color 0.2s,
@@ -126,17 +128,6 @@ export class SnowOverlay extends BaseElement {
 			.trigger:hover svg,
 			.trigger:focus-visible svg {
 				transform: scale(1.12) rotate(15deg);
-			}
-			.canvas {
-				position: fixed;
-				inset: 0;
-				width: 100vw;
-				height: 100vh;
-				pointer-events: none;
-				z-index: 60;
-			}
-			.canvas[hidden] {
-				display: none;
 			}
 			@media (prefers-reduced-motion: reduce) {
 				.trigger,
@@ -162,6 +153,24 @@ export class SnowOverlay extends BaseElement {
 		this.setAttribute('data-seasonal', '');
 		const stored = this.readStoredPreference();
 		this.snowing = stored === 'on' ? true : stored === 'off' ? false : !this.prefersReducedMotion;
+
+		const canvas = document.createElement('canvas');
+		canvas.setAttribute('aria-hidden', 'true');
+		canvas.style.cssText =
+			'position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 60;';
+		canvas.hidden = !this.snowing;
+		document.body.append(canvas);
+		this.canvas = canvas;
+
+		this.lightMedia = window.matchMedia('(prefers-color-scheme: light)');
+		this.updateFlakeColor();
+		const onThemeChange = () => this.updateFlakeColor();
+		this.lightMedia.addEventListener('change', onThemeChange);
+		const themeObserver = new MutationObserver(onThemeChange);
+		themeObserver.observe(document.documentElement, {
+			attributes: true,
+			attributeFilter: ['data-theme', 'data-palette'],
+		});
 
 		const onResize = () => this.handleResize();
 		const onVisibilityChange = () => this.handleVisibilityChange();
@@ -208,13 +217,22 @@ export class SnowOverlay extends BaseElement {
 			document.documentElement.removeEventListener('pointerleave', onPointerClear);
 			window.removeEventListener('blur', onPointerClear);
 			document.removeEventListener('visibilitychange', onVisibilityChange);
+			this.lightMedia?.removeEventListener('change', onThemeChange);
+			this.lightMedia = null;
+			themeObserver.disconnect();
 			this.cancelLoop();
+			canvas.remove();
+			this.canvas = null;
+			this.ctx = null;
 		});
 	}
 
 	protected override updated(changed: PropertyValues): void {
 		if (!this.seasonal) return;
 		if (changed.has('snowing') || changed.has('seasonal')) {
+			if (this.canvas) {
+				this.canvas.hidden = !this.snowing;
+			}
 			if (this.snowing) {
 				this.start();
 			} else {
@@ -227,7 +245,6 @@ export class SnowOverlay extends BaseElement {
 		if (!this.seasonal) return;
 		if (prefersReducedMotion && this.readStoredPreference() !== 'on') {
 			this.snowing = false;
-			this.stop();
 		}
 	}
 
@@ -252,11 +269,6 @@ export class SnowOverlay extends BaseElement {
 	private toggle(): void {
 		this.snowing = !this.snowing;
 		this.writeStoredPreference(this.snowing ? 'on' : 'off');
-		if (this.snowing) {
-			this.start();
-		} else {
-			this.stop();
-		}
 	}
 
 	private start(): void {
@@ -265,13 +277,9 @@ export class SnowOverlay extends BaseElement {
 			this.ctx = this.canvas.getContext('2d');
 		}
 		if (!this.ctx) return;
+		this.updateFlakeColor();
 		this.syncDimensions();
-		if (this.flakes.length === 0) {
-			const count = targetFlakeCount(this.width);
-			for (let i = 0; i < count; i++) {
-				this.flakes.push(createFlake(this.width, this.height));
-			}
-		}
+		this.rebalanceFlakes();
 		if (!document.hidden && this.rafId === 0) {
 			this.lastTime = 0;
 			this.rafId = requestAnimationFrame(this.tick);
@@ -303,9 +311,7 @@ export class SnowOverlay extends BaseElement {
 		this.ctx?.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
 	}
 
-	private handleResize(): void {
-		if (!this.snowing) return;
-		this.syncDimensions();
+	private rebalanceFlakes(): void {
 		const target = targetFlakeCount(this.width);
 		while (this.flakes.length < target) {
 			this.flakes.push(createFlake(this.width, this.height));
@@ -313,6 +319,17 @@ export class SnowOverlay extends BaseElement {
 		if (this.flakes.length > target) {
 			this.flakes.length = target;
 		}
+		for (const flake of this.flakes) {
+			if (flake.x > this.width) {
+				flake.x = this.width > 0 ? flake.x % this.width : 0;
+			}
+		}
+	}
+
+	private handleResize(): void {
+		if (!this.snowing) return;
+		this.syncDimensions();
+		this.rebalanceFlakes();
 	}
 
 	private handleVisibilityChange(): void {
@@ -325,11 +342,12 @@ export class SnowOverlay extends BaseElement {
 		}
 	}
 
-	private getFlakeColor(): string {
+	private updateFlakeColor(): void {
 		const theme = document.documentElement.dataset.theme;
-		const isLight =
-			theme === 'light' || (theme !== 'dark' && window.matchMedia('(prefers-color-scheme: light)').matches);
-		return isLight ? '#6f428a' : '#f2e8f7';
+		const isLight = theme === 'light' || (theme !== 'dark' && (this.lightMedia?.matches ?? false));
+		const styles = getComputedStyle(document.documentElement);
+		const token = styles.getPropertyValue(isLight ? '--base-accent' : '--base-text').trim();
+		this.flakeColor = token || (isLight ? '#6f428a' : '#f2e8f7');
 	}
 
 	private tick = (timestamp: number): void => {
@@ -340,7 +358,7 @@ export class SnowOverlay extends BaseElement {
 		this.lastTime = timestamp;
 
 		this.ctx.clearRect(0, 0, this.width, this.height);
-		this.ctx.fillStyle = this.getFlakeColor();
+		this.ctx.fillStyle = this.flakeColor;
 
 		const damping = Math.exp(-1.5 * dt);
 
@@ -399,7 +417,6 @@ export class SnowOverlay extends BaseElement {
 					<path d="M12 2.5v19M9.2 5.3 12 8l2.8-2.7M9.2 18.7 12 16l2.8 2.7" transform="rotate(120 12 12)" />
 				</svg>
 			</button>
-			<canvas class="canvas" ?hidden=${!this.snowing} aria-hidden="true"></canvas>
 		`;
 	}
 }
