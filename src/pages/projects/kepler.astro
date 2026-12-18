@@ -27,7 +27,7 @@ import '../../styles/archive.css';
 			</nav>
 			<h1 class="page-title">Steer parallel agents<br /><em>without losing the thread.</em></h1>
 			<p class="prose">
-				Most agentic dev tools stop at wrapping a chat pane around a Git worktree. At GitKraken, we started building Kepler for what actually breaks when you run many coding agents at once: owning the full loop from issue to multi-repo worktree to pull request, with live agents inside the Commit Graph and the same interface reachable from desktop, browser, or phone.
+				Agents made code cheap; your attention isn’t. At GitKraken, we started building Kepler for what actually breaks when you run many coding agents at once — running each task in its own isolated Git worktree, taking it all the way to a pull request, and surfacing only what needs you across desktop, browser, and phone.
 			</p>
 		</header>
 		<nav class="archive-jumps" aria-label="Case study sections">
@@ -56,7 +56,7 @@ import '../../styles/archive.css';
 						Once you’re running five or ten coding agents in parallel, the bottleneck isn’t launching another terminal tab — it’s supervision. Thin agentic wrappers hand you a pile of chat panes and leave you juggling branches, stale worktrees, rate limits, and pull requests by hand.
 					</p>
 					<p>
-						Kepler centers the whole loop on a single unit: a task that binds multi-repo Git worktrees, parallel agent sessions (side-by-side in a session grid), live diffs, notes, and attached issues or PRs. A dedicated Todo view pulls waiting PRs and issues from your Git hosts and trackers straight into tasks, so you can review and merge in place, see live agents plotted inside a repo’s Commit Graph, and kick off recurring work with scheduled or event-driven automations.
+						Kepler centers the whole loop on a single unit: a task that binds isolated multi-repo Git worktrees (nothing shares a working copy, so six tasks run as calmly as one), parallel agent sessions in a grid, live diffs, notes, and attached issues or PRs. A dedicated Todo view pulls waiting PRs and issues from GitHub, GitLab, Jira, Linear, Bitbucket, Azure DevOps, and Asana straight into tasks, and you can put a task on hold until CI passes, a review lands, or a PR merges — waking automatically (even if it happened while Kepler was closed) and telling you why.
 					</p>
 				</div>
 			</div>
@@ -65,14 +65,14 @@ import '../../styles/archive.css';
 					<p class="mono">01 / Structured chat &amp; terminal mode</p>
 					<h3>One surface across every agent CLI.</h3>
 					<p>
-						Runs Claude Code, Codex, Copilot, Cursor, and custom agents either via ACP (Agent Client Protocol) structured chat or in an embedded terminal — floating permission, question, and plan cards over terminals and adopting sessions started outside Kepler.
+						Runs Claude Code, Codex, Copilot, Cursor, and custom agents via ACP (Agent Client Protocol) structured chat or an embedded terminal — pinning permission, question, and plan cards above the composer (with macOS actionable notifications and no “Always approve” for actions that can lose work), and discovering terminal-started sessions so you can preview, continue, fork, or adopt them into a task.
 					</p>
 				</article>
 				<article>
 					<p class="mono">02 / Remote machines &amp; Remote Access</p>
 					<h3>Keep sessions running when you step away.</h3>
 					<p>
-						Run agents on remote dev machines over SSH or WSL with a unified supervisor, and check in from any browser or phone (built for touch, not shrunk desktop) while transcripts stream over WebSocket.
+						Run agents on remote dev machines over SSH or WSL with a unified supervisor, and check in from any browser or phone (built for touch, not shrunk desktop) via QR-authenticated Remote Access over the GitKraken relay — no VPN or port forwarding — while transcripts stream over WebSocket.
 					</p>
 				</article>
 			</div>
@@ -122,21 +122,21 @@ import '../../styles/archive.css';
 					<p class="mono">01 / Seamless updates &amp; reloads</p>
 					<h3>Update the app without killing agents.</h3>
 					<p>
-						A decoupled background supervisor owns live agent sessions, so Kepler can update, restart, or reload its UI without interrupting active turns — and recovers automatically if a process crashes mid-turn.
+						Sessions outlive your attention and Kepler’s own restarts: a decoupled background supervisor owns live agent sessions, so Kepler can update or reload its UI without interrupting active turns and recovers automatically if a process crashes mid-turn.
 					</p>
 				</article>
 				<article>
 					<p class="mono">02 / Control at scale</p>
 					<h3>Orchestrate agents, not rate limits.</h3>
 					<p>
-						An agent-to-agent inbox coordinates parallel sessions, Ask Kepler controls most of the app from your current screen, and Usage Saver, Insights, and per-task budgets keep rate limits and runaway loops in check.
+						Parent agents can spawn approval-gated sub-tasks across different CLIs (like Claude Code starting Codex) and coordinate through an inbox of reports, Ask Kepler controls most of the app from your current screen, and Usage Saver tracks 5h/7d pace — pausing on limits, auto-resuming queued prompts on reset, or failing over to another account alongside per-task budgets.
 					</p>
 				</article>
 				<article>
 					<p class="mono">03 / Real Git &amp; code depth</p>
 					<h3>Review, edit, and steer right in the code.</h3>
 					<p>
-						Unified diffs across desktop and phone, full file-tree browsing, direct editing, and inline comments straight to an agent — on diffs, unchanged files, or even outside the worktree — backed by live agents in repo history and automated branch sync.
+						Unified diffs across desktop and phone, full file-tree browsing, direct editing, and inline comments sent immediately or queued for an agent’s next turn (tracked across edits until outdated) — on diffs, unchanged files, or even outside the worktree — backed by live agents in repo history and AI Sync conflict resolution with per-file reasoning and confidence flags before you apply.
 					</p>
 				</article>
 			</div>
