@@ -1,6 +1,75 @@
+.subpage-main {
+	overflow-x: clip;
+}
 .archive-heading {
 	max-width: 780px;
 	padding-bottom: 40px;
+}
+.archive-heading--backdrop {
+	position: relative;
+	isolation: isolate;
+	max-width: none;
+}
+.archive-heading--backdrop > :not(.case-hero-backdrop) {
+	position: relative;
+	z-index: 2;
+	max-width: 780px;
+}
+.case-hero-backdrop {
+	position: absolute;
+	inset: -48px 0 -40px auto;
+	width: min(64%, 780px);
+	pointer-events: none;
+	user-select: none;
+	z-index: 0;
+	overflow: visible;
+}
+.case-hero-backdrop::before {
+	content: '';
+	position: absolute;
+	inset: -12% 0 -8% 8%;
+	background: radial-gradient(
+		ellipse 62% 58% at 56% 44%,
+		color-mix(in srgb, var(--base-accent) 26%, transparent),
+		transparent 70%
+	);
+	pointer-events: none;
+}
+.case-hero-backdrop img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 12px;
+	transform: perspective(1200px) rotateY(-18deg) rotateX(10deg) rotateZ(-4deg) scale(1.04);
+	transform-origin: 55% 42%;
+	-webkit-mask-image: radial-gradient(ellipse 66% 64% at 54% 46%, #000 24%, rgba(0, 0, 0, 0.72) 56%, transparent 90%);
+	mask-image: radial-gradient(ellipse 66% 64% at 54% 46%, #000 24%, rgba(0, 0, 0, 0.72) 56%, transparent 90%);
+	opacity: 0.48;
+	filter: saturate(1.18) contrast(1.06);
+}
+:root[data-theme='light'] .case-hero-backdrop::before {
+	background: radial-gradient(
+		ellipse 68% 62% at 62% 44%,
+		color-mix(in srgb, var(--base-accent) 14%, transparent),
+		transparent 72%
+	);
+}
+:root[data-theme='light'] .case-hero-backdrop img {
+	opacity: 0.22;
+	filter: saturate(1.05) contrast(1.02);
+}
+@media (prefers-color-scheme: light) {
+	:root:not([data-theme]) .case-hero-backdrop::before {
+		background: radial-gradient(
+			ellipse 68% 62% at 62% 44%,
+			color-mix(in srgb, var(--base-accent) 14%, transparent),
+			transparent 72%
+		);
+	}
+	:root:not([data-theme]) .case-hero-backdrop img {
+		opacity: 0.22;
+		filter: saturate(1.05) contrast(1.02);
+	}
 }
 .archive-heading > p:last-child {
 	font-size: 18px;
@@ -357,6 +426,40 @@ a.archive-feature:focus-visible .text-link::after {
 	font-size: var(--text-meta);
 	color: var(--text-subtle);
 }
+.case-stats {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px;
+	margin: 28px 0 0;
+	padding-top: 20px;
+	border-top: 1px solid var(--line);
+}
+.case-stats dt {
+	font-size: 11px;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--text-subtle);
+	margin-bottom: 6px;
+}
+.case-stats dd {
+	margin: 0;
+	font: 600 20px / 1.2 var(--font-family-display);
+	color: var(--base-text);
+}
+.case-inline-link {
+	color: var(--base-accent);
+	text-decoration: underline;
+	text-decoration-color: color-mix(in srgb, var(--base-accent) 45%, transparent);
+	text-underline-offset: 3px;
+	transition:
+		color 0.2s var(--ease-out),
+		text-decoration-color 0.2s var(--ease-out);
+}
+.case-inline-link:hover,
+.case-inline-link:focus-visible {
+	color: var(--base-text);
+	text-decoration-color: var(--base-accent);
+}
 .case-media {
 	margin-bottom: 36px;
 }
@@ -394,7 +497,8 @@ a.archive-feature:focus-visible .text-link::after {
 	margin-bottom: 16px;
 }
 #quivio .case-decisions,
-#graph-and-scale .case-decisions {
+#graph-and-scale .case-decisions,
+.case-decisions--three {
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .archive-section .case-source {
@@ -455,6 +559,12 @@ a.archive-feature:focus-visible .text-link::after {
 		grid-template-columns: 1fr;
 		gap: 0;
 	}
+	.case-hero-backdrop {
+		width: 56%;
+	}
+	.case-hero-backdrop img {
+		opacity: 0.34;
+	}
 }
 @media (max-width: 47.999rem) {
 	.archive-jumps {
@@ -469,7 +579,8 @@ a.archive-feature:focus-visible .text-link::after {
 	.case-intro,
 	.case-decisions,
 	#quivio .case-decisions,
-	#graph-and-scale .case-decisions {
+	#graph-and-scale .case-decisions,
+	.case-decisions--three {
 		grid-template-columns: 1fr;
 		gap: 28px;
 	}
@@ -498,5 +609,12 @@ a.archive-feature:focus-visible .text-link::after {
 		grid-template-columns: 1fr;
 		gap: 20px;
 		padding: 24px;
+	}
+	.case-hero-backdrop {
+		inset: -24px 0 auto auto;
+		width: 88%;
+	}
+	.case-hero-backdrop img {
+		opacity: 0.22;
 	}
 }

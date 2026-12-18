@@ -78,7 +78,7 @@ export const flagshipWork: FlagshipWorkItem[] = [
 			alt: 'Kepler multi-agent development environment showing parallel tasks, diffs, and code review',
 		},
 		links: [
-			{ label: 'Read more', url: '/#agentic-story' },
+			{ label: 'Read the case study', url: '/projects/kepler' },
 			{ label: 'Explore Kepler', url: keplerUrl },
 		],
 	},

@@ -27,6 +27,7 @@ export const GET: APIRoute = async ({ site }) => {
 		'',
 		`- Website: ${toAbsoluteUrl('/', base)}`,
 		`- Projects: ${toAbsoluteUrl('/projects', base)}`,
+		`- Kepler case study: ${toAbsoluteUrl('/projects/kepler', base)}`,
 		`- GitLens case study: ${toAbsoluteUrl('/projects/gitlens', base)}`,
 		`- ion interactive case study: ${toAbsoluteUrl('/projects/ion', base)}`,
 		`- Writing: ${toAbsoluteUrl('/blog', base)}`,

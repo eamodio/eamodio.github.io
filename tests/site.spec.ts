@@ -143,6 +143,11 @@ test('essential content and mobile navigation work without JavaScript', async ({
 	await expect(page.locator('#quivio')).toContainText('Led product, engineering, and UX');
 	await expect(page.locator('.case-architecture')).toBeVisible();
 	await expect(page.locator('.case-architecture')).toContainText('authoring application');
+	await page.goto('/projects/kepler');
+	await expect(page.locator('#why-kepler')).toContainText('Why build a new surface');
+	await expect(page.locator('#shared-foundation')).toContainText('Shared foundation, new pace');
+	await expect(page.locator('#architecture')).toBeVisible();
+	await expect(page.locator('#architecture')).toContainText('Shared GitLens Core');
 	await page.goto('/projects/gitlens');
 	await expect(page.locator('#solo-to-scale')).toContainText('Solo to scale');
 	await expect(page.locator('#graph-and-scale')).toContainText('CTO & the rebuilt graph');
@@ -267,7 +272,7 @@ test('section navigation follows scrolling and preserves reduced-motion preferen
 				element instanceof HTMLElement ? element.style.getPropertyValue('--mountain-fade') : '',
 			),
 	).toBe('0');
-	for (const route of ['/projects', '/projects/gitlens', '/projects/ion']) {
+	for (const route of ['/projects', '/projects/kepler', '/projects/gitlens', '/projects/ion']) {
 		await page.goto(route);
 		await expect(nav.getByRole('link', { name: 'Projects', exact: true })).toHaveAttribute('aria-current', 'page');
 		await expect(nav.locator('[aria-current]')).toHaveCount(1);
@@ -303,7 +308,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
 		});
 		for (const width of [320, 1440]) {
 			await page.setViewportSize({ width, height: 900 });
-			for (const route of ['/projects', '/projects/gitlens', '/projects/ion']) {
+			for (const route of ['/projects', '/projects/kepler', '/projects/gitlens', '/projects/ion']) {
 				const response = await page.goto(route);
 				expect(response?.status()).toBe(200);
 				expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
@@ -530,6 +535,7 @@ test('blog index lists published posts, omits drafts, navigates cleanly, and fit
 test('subpages render breadcrumbs with aria-current and working parent links', async ({ page }) => {
 	const cases = [
 		{ route: '/projects', current: 'Projects', parentLabel: 'Home', parentUrl: /\/#projects$/ },
+		{ route: '/projects/kepler', current: 'Kepler', parentLabel: 'Projects', parentUrl: /\/projects$/ },
 		{ route: '/projects/gitlens', current: 'GitLens', parentLabel: 'Projects', parentUrl: /\/projects$/ },
 		{ route: '/projects/ion', current: 'ion interactive', parentLabel: 'Projects', parentUrl: /\/projects$/ },
 		{ route: '/blog', current: 'Writing', parentLabel: 'Home', parentUrl: /\/#writing$/ },
@@ -598,7 +604,7 @@ test('CodeStream and ion feature chapters and homepage projects spotlight render
 	await expect(page.locator('#ion .ion-visual a')).toHaveAttribute('href', '/projects/ion');
 
 	const spotlight = page.locator('section#projects');
-	await expect(spotlight.locator('.project-card[href="/projects#kepler"]')).toBeVisible();
+	await expect(spotlight.locator('.project-card[href="/projects/kepler"]')).toBeVisible();
 	await expect(spotlight.locator('.project-card[href="/projects/gitlens"]')).toBeVisible();
 	await expect(spotlight.locator('.project-card[href="/projects/ion"]')).toBeVisible();
 	await expect(spotlight.locator('.project-card[href="/projects#open-source"]')).toBeVisible();
