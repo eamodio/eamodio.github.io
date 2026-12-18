@@ -9,16 +9,21 @@ export interface Props {
   description?: string;
   image?: string;
   imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   canonical?: string;
   article?: boolean;
 }
 const defaultDescription =
   'Eric Amodio, creator of GitLens, CTO at GitKraken, and a builder of tools that help developers understand their code.';
+const defaultImage = '/assets/social-image.jpg';
 const {
   title,
   description = defaultDescription,
-  image = '/assets/social-image.jpg',
+  image = defaultImage,
   imageAlt = 'Eric Amodio, creator of GitLens and CTO at GitKraken',
+  imageWidth = image === defaultImage ? 1200 : undefined,
+  imageHeight = image === defaultImage ? 630 : undefined,
   canonical,
   article = false,
 } = Astro.props;
@@ -71,8 +76,8 @@ const personSchema = isHome
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={socialImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    {imageWidth && <meta property="og:image:width" content={String(imageWidth)} />}
+    {imageHeight && <meta property="og:image:height" content={String(imageHeight)} />}
     <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />

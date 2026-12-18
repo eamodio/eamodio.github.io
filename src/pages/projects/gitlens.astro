@@ -18,6 +18,7 @@ import '../../styles/archive.css';
 					height="744"
 					loading="eager"
 					decoding="async"
+					fetchpriority="low"
 				/>
 			</div>
 			<nav class="page-breadcrumb" aria-label="Breadcrumb">
@@ -27,7 +28,7 @@ import '../../styles/archive.css';
 			</nav>
 			<h1 class="page-title">Make history legible<br /><em>without leaving the code.</em></h1>
 			<p class="prose">
-				I started GitLens in August 2016 as a solo side project to answer one question: why did this code change? Over five years of nights and weekends it grew to nearly 12M installs in VS Code. After GitKraken acquired it in October 2021 and I joined as CTO, I’ve stayed hands-on — scaling it past {gitlens.installs} installs with a dedicated team, shipping accounts and subscriptions, virtual repositories, Visual History, Launchpad, Cloud Patches, and a ground-up Lit Commit Graph.
+				I started GitLens in August 2016 as a solo side project to answer one question: why did this code change? Over five years of nights and weekends it grew to nearly 12M installs in VS Code. After GitKraken acquired it in October 2021 and I joined as CTO, I’ve stayed hands-on — scaling it to {gitlens.installs} installs with a dedicated team, shipping accounts and subscriptions, virtual repositories, Visual History, Launchpad, Cloud Patches, and a ground-up Lit Commit Graph.
 			</p>
 		</header>
 		<nav class="archive-jumps" aria-label="Case study sections">
@@ -57,7 +58,8 @@ import '../../styles/archive.css';
 							class="mono case-inline-link"
 							href="https://github.com/gitkraken/vscode-gitlens/commit/53bebc8"
 							target="_blank"
-							rel="noopener noreferrer">53bebc8</a
+							rel="noopener noreferrer"
+							aria-label="View initial GitLens commit 53bebc8 on GitHub">commit 53bebc8</a
 						>, August 8, 2016). Over five years of nights and weekends it grew through heatmaps, a virtual filesystem, sidebar views, an Interactive Rebase Editor, and rich GitHub integration — reaching nearly 12M installs before the acquisition. Along the way, I wrote about turning blame from finger-pointing into everyday context in <a
 							class="case-inline-link"
 							href="/blog/its-not-about-the-blame">It’s not (just) about the blame</a
@@ -106,7 +108,7 @@ import '../../styles/archive.css';
 						When GitKraken acquired GitLens in October 2021 and I joined as CTO, the job expanded from solo craft to building a product, business, and team around something millions of developers relied on daily. Through v12–v16 we refactored the core for virtual repositories and VS Code for Web, introduced GitLens+ accounts and subscriptions, and shipped Visual History, Worktrees, the first Commit Graph, Cloud Patches, Launchpad, and deep integrations across GitHub, GitLab, Bitbucket, Azure DevOps, Jira, and Linear — keeping the MIT-licensed core intact.
 					</p>
 					<p>
-						Through v17–v19 and over the 2025 holiday break as we prototyped Kepler, I pulled nine years of hardened internals into shared packages and rebuilt the Commit Graph twice — throwing away a fast React prototype to rewrite it in Lit, cutting memory by ~80% and making it GitLens’s primary surface alongside Commit Composer, Automatic Rebase, AI conflict resolution, Stacked PRs, Review Sessions, Repository Health, and GitKraken MCP. I wrote the full story in <a
+						Through v17–v19 and over the 2025 holiday break as we prototyped <a class="case-inline-link" href="/projects/kepler">Kepler</a>, I pulled nine years of hardened internals into shared packages and rebuilt the Commit Graph twice — throwing away a fast React prototype to rewrite it in Lit, cutting memory by ~80% and making it GitLens’s primary surface alongside Commit Composer, Automatic Rebase, AI conflict resolution, Stacked PRs, Review Sessions, Repository Health, and GitKraken MCP. I wrote the full story in <a
 							class="case-inline-link"
 							href="/blog/the-holiday-break-that-changed-how-i-build">The holiday break that changed how I build</a
 						>.
@@ -148,10 +150,10 @@ import '../../styles/archive.css';
 					</p>
 				</article>
 			</div>
-			<div id="architecture" class="case-architecture">
+			<section id="architecture" class="case-architecture" aria-labelledby="architecture-title">
 				<div class="case-architecture__head">
 					<p class="eyebrow">Architecture &amp; ecosystem</p>
-					<h3>Under the surface.</h3>
+					<h3 id="architecture-title">Under the surface.</h3>
 				</div>
 				<div class="case-architecture__body">
 					<p>
@@ -167,7 +169,7 @@ import '../../styles/archive.css';
 						TypeScript · VS Code Extension API · Lit · Webviews · Git · Virtual Filesystems · GitHub / GitLab / Bitbucket / Azure DevOps
 					</p>
 				</div>
-			</div>
+			</section>
 			<p class="case-source">
 				<a class="text-link" href={gitlens.url} target="_blank" rel="noopener noreferrer">Explore GitLens</a> ·{' '}
 				<a
@@ -177,6 +179,7 @@ import '../../styles/archive.css';
 					rel="noopener noreferrer">Install in VS Code</a
 				> ·{' '}
 				<a class="text-link" href={gitlens.source} target="_blank" rel="noopener noreferrer">Source on GitHub</a> ·{' '}
+				<a class="text-link" href="/projects/kepler">Kepler case study</a> ·{' '}
 				<a class="text-link" href="https://gitlens.amod.io/" target="_blank" rel="noopener noreferrer">gitlens.amod.io</a>
 			</p>
 		</section>

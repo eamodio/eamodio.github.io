@@ -34,7 +34,7 @@ export interface EarlySoftwareItem {
 	note: string;
 }
 
-const keplerUrl = 'https://gitkraken.com/kepler';
+const keplerUrl = 'https://www.gitkraken.com/kepler';
 const agentToolsUrl = 'https://gitkraken.com/features/agent-management';
 const mcpUrl = 'https://gitkraken.com/mcp';
 

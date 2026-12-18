@@ -15,6 +15,9 @@
 	z-index: 2;
 	max-width: 780px;
 }
+.archive-heading--backdrop > .page-title {
+	max-width: 960px;
+}
 .case-hero-backdrop {
 	position: absolute;
 	inset: -48px 0 -40px auto;
@@ -42,8 +45,8 @@
 	border-radius: 12px;
 	transform: perspective(1200px) rotateY(-18deg) rotateX(10deg) rotateZ(-4deg) scale(1.04);
 	transform-origin: 55% 42%;
-	-webkit-mask-image: radial-gradient(ellipse 66% 64% at 54% 46%, #000 24%, rgba(0, 0, 0, 0.72) 56%, transparent 90%);
-	mask-image: radial-gradient(ellipse 66% 64% at 54% 46%, #000 24%, rgba(0, 0, 0, 0.72) 56%, transparent 90%);
+	-webkit-mask-image: radial-gradient(ellipse 62% 62% at 62% 46%, #000 18%, rgba(0, 0, 0, 0.68) 50%, transparent 86%);
+	mask-image: radial-gradient(ellipse 62% 62% at 62% 46%, #000 18%, rgba(0, 0, 0, 0.68) 50%, transparent 86%);
 	opacity: 0.48;
 	filter: saturate(1.18) contrast(1.06);
 }
@@ -205,9 +208,7 @@
 		background-color 0.24s var(--ease-out),
 		box-shadow 0.24s var(--ease-out);
 }
-.archive-feature[id],
-.archive-section[id],
-.case-architecture[id] {
+.archive-feature[id] {
 	scroll-margin-top: 96px;
 }
 .archive-feature:hover,
@@ -443,7 +444,9 @@ a.archive-feature:focus-visible .text-link::after {
 }
 .case-stats dd {
 	margin: 0;
-	font: 600 clamp(15px, 1.8vw, 19px) / 1.25 var(--font-family-headings);
+	font: 600 clamp(17px, 1.9vw, 21px) / 1.25 var(--font-family-sans);
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -0.01em;
 	color: var(--base-text);
 }
 .case-inline-link {
@@ -454,6 +457,9 @@ a.archive-feature:focus-visible .text-link::after {
 	transition:
 		color 0.2s var(--ease-out),
 		text-decoration-color 0.2s var(--ease-out);
+}
+.case-inline-link.mono {
+	font-size: 0.9em;
 }
 .case-inline-link:hover,
 .case-inline-link:focus-visible {

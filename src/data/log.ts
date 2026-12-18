@@ -119,7 +119,7 @@ export const logRows: LogRow[] = [
 		blame: {
 			when: '2021–present',
 			message: 'Hands-on CTO at GitKraken',
-			detail: `Joined in Oct 2021 when GitLens became part of GitKraken. Leading vision and direction across the suite while staying deeply hands-on: grew GitLens past ${gitlens.installs} installs, architected and built Kepler and Agent Tools, and prototyped MCP.`,
+			detail: `Joined in Oct 2021 when GitLens became part of GitKraken. Leading vision and direction across the suite while staying deeply hands-on: grew GitLens to ${gitlens.installs} installs, architected and built Kepler and Agent Tools, and prototyped MCP.`,
 			href: 'https://www.gitkraken.com/blog/gitlens-gitkraken',
 			linkLabel: 'Read why I joined GitKraken',
 		},
@@ -155,7 +155,7 @@ export const logRows: LogRow[] = [
 		blame: {
 			date: '2026-08',
 			message: `Ten years of GitLens & ${gitlens.installs} installs`,
-			detail: `First commit on Aug 8, 2016: “Initial commit -- very basic blame support.” Ten years later, it’s crossed ${gitlens.installs} installs in VS Code.`,
+			detail: `First commit on Aug 8, 2016: “Initial commit -- very basic blame support.” Ten years later, it’s reached ${gitlens.installs} installs in VS Code.`,
 			href: '#log-gitlens-created',
 			linkLabel: 'See the first commit (Aug 2016)',
 		},
