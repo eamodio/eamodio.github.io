@@ -74,7 +74,7 @@ export const logBranches: BranchSpec[] = [
 ];
 
 export const logChapters: readonly LogChapter[] = [
-	{ slug: 'now', label: 'What’s next', branch: 'main', color: branchColors.main, featured: true },
+	{ slug: 'now', label: 'Now', branch: 'main', color: branchColors.main, featured: true },
 	{ slug: 'gitkraken', label: 'GitKraken', branch: 'gitkraken', color: branchColors.gitkraken, featured: true },
 	{ slug: 'gitlens-10-years', label: 'GitLens', branch: 'gitlens', color: branchColors.gitlens, featured: true },
 	{ slug: 'microsoft-vscode', label: 'VS Code', branch: 'vscode', color: branchColors.vscode, featured: true },
@@ -119,7 +119,7 @@ export const logRows: LogRow[] = [
 		blame: {
 			when: '2021–present',
 			message: 'Hands-on CTO at GitKraken',
-			detail: 'Joined in Oct 2021 when GitLens became part of GitKraken. Leading vision and direction across the suite while staying deeply hands-on: grew GitLens past 50M installs, architected and built Kepler and Agent Tools, and prototyped MCP.',
+			detail: `Joined in Oct 2021 when GitLens became part of GitKraken. Leading vision and direction across the suite while staying deeply hands-on: grew GitLens past ${gitlens.installs} installs, architected and built Kepler and Agent Tools, and prototyped MCP.`,
 			href: 'https://www.gitkraken.com/blog/gitlens-gitkraken',
 			linkLabel: 'Read why I joined GitKraken',
 		},

@@ -34,7 +34,7 @@ const heading = data ? data.totalLabel : 'GitHub activity';
 	{
 		data && (
 			<>
-				<div class="github-activity__graph" tabindex="0">
+				<div class="github-activity__graph" tabindex="0" role="region" aria-label="GitHub contribution graph">
 					<svg
 						role="img"
 						aria-label={`${data.totalLabel} on GitHub`}

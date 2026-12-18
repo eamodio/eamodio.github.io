@@ -90,9 +90,11 @@ export class LogStatus extends BaseElement {
 
 			.branch {
 				--fill: color-mix(in srgb, var(--lane) 25%, var(--status-background));
+				flex: 0 1 auto;
 				gap: 6px;
 				width: auto;
 				min-width: 0;
+				overflow: hidden;
 				height: var(--status-height);
 				padding: 0 10px;
 				background: var(--fill);
@@ -121,8 +123,16 @@ export class LogStatus extends BaseElement {
 				flex: none;
 			}
 
+			.branch__text {
+				min-width: 0;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+
 			.branch__tag {
 				font-weight: 500;
+				margin-left: 6px;
 			}
 
 			.branch svg.branch__chevron {
@@ -660,9 +670,12 @@ export class LogStatus extends BaseElement {
 					title="Jump to a branch"
 					@click=${this.toggleMenu}
 				>
-					<svg viewBox="0 0 16 16" aria-hidden="true">${branchIcon}</svg>${entry?.branch ?? ''}${
-						entry?.tag ? html`<span class="branch__tag">· ${entry.tag}</span>` : null
-					}<svg
+					<svg viewBox="0 0 16 16" aria-hidden="true">${branchIcon}</svg
+					><span class="branch__text"
+						>${entry?.branch ?? ''}${
+							entry?.tag ? html`<span class="branch__tag">· ${entry.tag}</span>` : null
+						}</span
+					><svg
 						class="branch__chevron ${this._menuOpen ? 'is-open' : ''}"
 						viewBox="0 0 16 16"
 						aria-hidden="true"

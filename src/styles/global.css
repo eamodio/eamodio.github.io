@@ -670,8 +670,18 @@ article:focus {
 	position: relative;
 }
 .mobile-menu-fallback summary {
+	list-style: none;
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 10px 14px;
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	corner-shape: squircle;
 	cursor: pointer;
-	padding: 10px;
+}
+.mobile-menu-fallback summary::-webkit-details-marker {
+	display: none;
 }
 .mobile-menu-fallback nav {
 	display: grid;

@@ -31,12 +31,12 @@ function targetFlakeCount(viewportWidth: number): number {
 	return Math.min(95, Math.max(28, Math.floor(viewportWidth / 16)));
 }
 
-function createFlake(width: number, height: number, fromTop = false): Snowflake {
+function createFlake(width: number, height: number): Snowflake {
 	const z = 0.35 + Math.random() * 0.65;
 	const radius = 1 + z * 2.1;
 	return {
 		x: Math.random() * width,
-		y: fromTop ? -radius - Math.random() * 12 : Math.random() * height,
+		y: Math.random() * height,
 		z,
 		radius,
 		alpha: 0.14 + z * 0.36,
@@ -225,6 +225,9 @@ export class SnowOverlay extends BaseElement {
 			this.canvas = null;
 			this.ctx = null;
 		});
+		if (this.snowing && this.hasUpdated) {
+			this.start();
+		}
 	}
 
 	protected override updated(changed: PropertyValues): void {

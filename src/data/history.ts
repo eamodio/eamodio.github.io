@@ -68,7 +68,7 @@ export const shippedProducts: ShippedProduct[] = [
 export const flagshipWork: FlagshipWorkItem[] = [
 	{
 		name: 'Kepler',
-		kind: '2026 · GitKraken',
+		kind: 'Dec 2025–present · GitKraken',
 		description:
 			'An agent-agnostic development environment for orchestrating parallel coding agents across repositories and isolated worktrees. Built from scratch to keep long-running agent sessions, sprawling diffs, code reviews, and pull requests in one surface so you can steer multiple threads of work at once without losing context or fighting your Git history.',
 		image: {
@@ -84,7 +84,7 @@ export const flagshipWork: FlagshipWorkItem[] = [
 	},
 	{
 		name: 'GitLens',
-		kind: `2016–2026 · GitKraken · ${gitlens.installs} Installs`,
+		kind: `2016–present · GitKraken · ${gitlens.installs} Installs`,
 		description:
 			'Started in 2016 as a solo side project to answer why code changed, and grew into one of the most installed extensions in VS Code. Ten years in, rebuilt around a fast Commit Graph connecting worktrees, live agent sessions, Git health, and AI-enhanced commit, rebase, conflict, and review workflows directly inside the editor.',
 		image: {
@@ -101,7 +101,7 @@ export const flagshipWork: FlagshipWorkItem[] = [
 	},
 	{
 		name: 'Agent Tools & MCP',
-		kind: '2025–2026 · GitKraken',
+		kind: '2025–present · GitKraken',
 		description:
 			'Designed and shipped Agent Tools across the suite (Commit Composer, worktree isolation, conflict resolution, code review) and prototyped MCP and MCP Apps.',
 		links: [
@@ -196,7 +196,7 @@ export const toolsArchive = [
 	},
 	{
 		name: 'TortoiseGitCommands',
-		kind: 'Developer Extension',
+		kind: 'Visual Studio Extension',
 		description:
 			'A shortcut from the editor to TortoiseGit: repository status and commits, plus history, blame, and diffs for the file at hand.',
 		url: 'https://github.com/eamodio/TortoiseGitCommands',

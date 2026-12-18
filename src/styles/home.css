@@ -279,7 +279,7 @@ body:has(.hero-stage) .site-header.is-scrolled {
 .builder-fallback {
 	font: 500 clamp(26px, 3vw, 38px)/1.3 var(--font-family-headings);
 	color: var(--base-accent);
-	min-height: 75px;
+	min-height: max(75px, 2.6em);
 	margin-bottom: 0;
 }
 .hero-grid {
