@@ -33,7 +33,7 @@ import '../../styles/archive.css';
 		</header>
 		<nav class="archive-jumps" aria-label="Case study sections">
 			<a href="#solo-to-scale">Solo to scale <span aria-hidden="true">↓</span></a>
-			<a href="#graph-and-scale">CTO &amp; the rebuilt graph <span aria-hidden="true">↓</span></a>
+			<a href="#graph-and-scale">Scaling to {gitlens.installs} <span aria-hidden="true">↓</span></a>
 			<a href="#architecture">Under the surface <span aria-hidden="true">↓</span></a>
 		</nav>
 		<section id="solo-to-scale" class="archive-section" aria-labelledby="solo-title">
@@ -90,16 +90,16 @@ import '../../styles/archive.css';
 		<section id="graph-and-scale" class="archive-section" aria-labelledby="graph-title">
 			<div class="case-intro">
 				<div>
-					<p class="eyebrow">Oct 2021–present · GitKraken</p>
-					<h2 id="graph-title" class="section-title">CTO &amp; the rebuilt graph</h2>
+					<p class="eyebrow">Oct 2021–present · CTO, GitKraken</p>
+					<h2 id="graph-title" class="section-title">Scaling to {gitlens.installs}</h2>
 					<dl class="case-stats">
 						<div>
 							<dt class="mono">Total reach</dt>
 							<dd>{gitlens.installs} installs</dd>
 						</div>
 						<div>
-							<dt class="mono">Lit graph rewrite</dt>
-							<dd>~80% less memory</dd>
+							<dt class="mono">Releases</dt>
+							<dd>v12 → v19</dd>
 						</div>
 					</dl>
 				</div>
@@ -108,7 +108,7 @@ import '../../styles/archive.css';
 						When GitKraken acquired GitLens in October 2021 and I joined as CTO, the job expanded from solo craft to building a product, business, and team around something millions of developers relied on daily. Through v12–v16 we refactored the core for virtual repositories and VS Code for Web, introduced GitLens+ subscriptions, and shipped Visual History, Worktrees, the first Commit Graph, Cloud Patches, Launchpad, and deep integrations across GitHub, GitLab, Bitbucket, Azure DevOps, Jira, and Linear — keeping the MIT-licensed core intact.
 					</p>
 					<p>
-						Through v17–v19 and over the 2025 holiday break as we prototyped <a class="case-inline-link" href="/projects/kepler">Kepler</a>, I pulled nine years of hardened internals into shared packages and rebuilt the Commit Graph twice — throwing away a fast React prototype to rewrite it in Lit, cutting memory by ~80% and making it GitLens’s primary surface alongside Commit Composer, Automatic Rebase, AI conflict resolution, Stacked PRs, Review Sessions, Repository Health, and GitKraken MCP. I wrote the full story in <a
+						Through v17–v19 and over the 2025 holiday break as we prototyped <a class="case-inline-link" href="/projects/kepler">Kepler</a>, I pulled nine years of hardened internals into shared packages and rebuilt the Commit Graph twice — throwing away a faster React prototype to rewrite it in Lit, reaching near-60fps rendering with ~80% less memory and making it GitLens’s default sidebar home (account-free on public and local repos) alongside Commit Composer, Automatic Rebase, AI conflict resolution, Stacked PRs, Review Sessions, Repository Health, and GitKraken MCP. In 2026 alone, the team shipped 17 minor releases and 3,898 commits (~2.3× the prior year’s pace) while cutting patch releases 3× (21 to 7), growing tests to 800+ files, and dropping median community bug-fix time from 29 days to 2 days. I wrote the full story in <a
 							class="case-inline-link"
 							href="/blog/the-holiday-break-that-changed-how-i-build">The holiday break that changed how I build</a
 						>.
@@ -132,14 +132,14 @@ import '../../styles/archive.css';
 					<p class="mono">01 / Shared core</p>
 					<h3>Extract nine years of internals cleanly.</h3>
 					<p>
-						Pulling GitLens’s Git engine into host-agnostic packages tightened contracts and error handling so both GitLens and Kepler could share one battle-tested core.
+						Pulling GitLens’s Git, integrations, and AI internals into 13 host-agnostic workspace packages (165 core library releases in 2026) tightened contracts and error handling — turning a single extension repo into a shared platform powering GitLens, Kepler, and GitKraken MCP.
 					</p>
 				</article>
 				<article>
-					<p class="mono">02 / Rewrite for the runtime</p>
-					<h3>Ditch React bridging to cut ~80% memory.</h3>
+					<p class="mono">02 / Rebuild for the experience</p>
+					<h3>Unlock workflows the old graph couldn’t do.</h3>
 					<p>
-						Throwing away a working React prototype to rebuild the Commit Graph as a native Lit web component eliminated framework overhead and unlocked smoother updates on large repos.
+						Rebuilding the Commit Graph as a native Lit web component cut memory ~80% at near-60fps — and more importantly unlocked realtime scoping and filtering, commit folding, grouped columns, and in-graph workflows the legacy architecture couldn’t support.
 					</p>
 				</article>
 				<article>
