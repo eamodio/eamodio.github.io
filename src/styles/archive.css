@@ -269,6 +269,40 @@ a.archive-feature:hover .text-link::after,
 a.archive-feature:focus-visible .text-link::after {
 	transform: translateX(3px);
 }
+.archive-feature--linked {
+	position: relative;
+	cursor: pointer;
+}
+.archive-feature--linked .archive-feature__primary-link {
+	position: static;
+	padding-right: 0;
+	gap: 0.45em;
+}
+.archive-feature--linked .archive-feature__primary-link::after {
+	position: static;
+	display: inline-block;
+}
+.archive-feature--linked .archive-feature__primary-link::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+.archive-feature--linked .flagship-links a:not(.archive-feature__primary-link) {
+	position: relative;
+	z-index: 2;
+}
+.archive-feature--linked:hover:not(:has(.flagship-links a:not(.archive-feature__primary-link):hover))
+	.archive-feature__primary-link,
+.archive-feature--linked:has(.archive-feature__primary-link:focus-visible) .archive-feature__primary-link {
+	--link-line: var(--base-accent);
+	color: var(--base-accent);
+}
+.archive-feature--linked:hover:not(:has(.flagship-links a:not(.archive-feature__primary-link):hover))
+	.archive-feature__primary-link::after,
+.archive-feature--linked:has(.archive-feature__primary-link:focus-visible) .archive-feature__primary-link::after {
+	transform: translateX(3px);
+}
 @media (prefers-reduced-motion: reduce) {
 	.archive-feature img {
 		transition: none;
@@ -538,9 +572,37 @@ a.archive-feature:focus-visible .text-link::after {
 	margin: 0;
 }
 .case-architecture .case-stack {
-	font-size: 12px;
-	color: var(--base-accent);
-	margin-top: 4px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	list-style: none;
+	margin: 8px 0 0;
+	padding: 0;
+}
+.case-architecture .case-stack li {
+	font-family: var(--font-family-mono);
+	font-size: 11px;
+	line-height: 1.2;
+	letter-spacing: 0.02em;
+	color: var(--text-subtle);
+	background: color-mix(in srgb, var(--base-text) 4%, transparent);
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	corner-shape: squircle;
+	padding: 4px 10px;
+	white-space: nowrap;
+}
+.case-links {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 28px;
+	margin-top: 36px;
+	padding-top: 24px;
+	border-top: 1px solid var(--line);
+}
+.case-links__next {
+	margin-left: auto;
 }
 .colleague-quote {
 	margin-block: 32px 60px;
@@ -611,6 +673,9 @@ a.archive-feature:focus-visible .text-link::after {
 		grid-template-columns: 1fr;
 		gap: 20px;
 		padding: 24px;
+	}
+	.case-links__next {
+		margin-left: 0;
 	}
 	.case-hero-backdrop {
 		inset: -24px 0 auto auto;

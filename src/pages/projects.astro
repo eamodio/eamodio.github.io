@@ -39,10 +39,12 @@ const gridProducts = flagshipWork.filter(item => !item.image);
 				</p>
 			</div>
 			<div class="archive-features">
-				{featuredProducts.map(item => (
+				{featuredProducts.map(item => {
+					const hasCaseStudy = item.links.some(link => link.url.startsWith('/projects/'));
+					return (
 					<article
 						id={item.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}
-						class="archive-feature archive-feature--multi"
+						class:list={['archive-feature', 'archive-feature--multi', hasCaseStudy && 'archive-feature--linked']}
 					>
 						<span class="archive-feature__media">
 							<img
@@ -60,11 +62,12 @@ const gridProducts = flagshipWork.filter(item => !item.image);
 							<ul class="flagship-links" aria-label={`${item.name} links`}>
 								{item.links.map(link => {
 									const isExternal = link.url.startsWith('https://');
+									const isCaseStudy = link.url.startsWith('/projects/');
 									const needsContext = !link.label.toLowerCase().includes(item.name.toLowerCase());
 									return (
 										<li>
 											<a
-												class="text-link"
+												class:list={['text-link', isCaseStudy && 'archive-feature__primary-link']}
 												href={link.url}
 												aria-label={needsContext ? `${link.label}: ${item.name}` : undefined}
 												target={isExternal ? '_blank' : undefined}
@@ -78,7 +81,8 @@ const gridProducts = flagshipWork.filter(item => !item.image);
 							</ul>
 						</div>
 					</article>
-				))}
+					);
+				})}
 			</div>
 			<div class="flagship-grid">
 				{gridProducts.map(item => (
@@ -124,7 +128,7 @@ const gridProducts = flagshipWork.filter(item => !item.image);
 					<p class="prose">
 						From an extensible web-authoring environment to a visual builder for interactive quizzes, assessments, and finders.
 					</p>
-					<span class="text-link">See the work and watch the Quivio demo</span>
+					<span class="text-link">Read the case study</span>
 				</div>
 			</a>
 		</section>

@@ -165,23 +165,28 @@ import '../../styles/archive.css';
 					<p>
 						Through a decade on the project, we’ve kept the core MIT-licensed so everyday blame, history, and diff workflows stay open alongside GitKraken’s commercial tooling. GitLens is owned and maintained by GitKraken.
 					</p>
-					<p class="mono case-stack">
-						TypeScript · VS Code Extension API · Lit · Webviews · Git · Virtual Filesystems · GitHub / GitLab / Bitbucket / Azure DevOps
-					</p>
+					<ul class="case-stack" aria-label="Technology stack">
+						<li>TypeScript</li>
+						<li>VS Code API</li>
+						<li>Lit</li>
+						<li>Webviews</li>
+						<li>Git</li>
+						<li>Virtual Filesystems</li>
+						<li>Multi-host Git APIs</li>
+					</ul>
 				</div>
 			</section>
-			<p class="case-source">
-				<a class="text-link" href={gitlens.url} target="_blank" rel="noopener noreferrer">Explore GitLens</a> ·{' '}
+			<nav class="case-links" aria-label="GitLens links">
+				<a class="text-link" href={gitlens.url} target="_blank" rel="noopener noreferrer">Explore GitLens</a>
 				<a
 					class="text-link"
 					href="https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens"
 					target="_blank"
 					rel="noopener noreferrer">Install in VS Code</a
-				> ·{' '}
-				<a class="text-link" href={gitlens.source} target="_blank" rel="noopener noreferrer">Source on GitHub</a> ·{' '}
-				<a class="text-link" href="/projects/kepler">Kepler case study</a> ·{' '}
-				<a class="text-link" href="https://gitlens.amod.io/" target="_blank" rel="noopener noreferrer">gitlens.amod.io</a>
-			</p>
+				>
+				<a class="text-link" href={gitlens.source} target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+				<a class="text-link case-links__next" href="/projects/kepler">Kepler case study</a>
+			</nav>
 		</section>
 	</main>
 </BaseLayout>
