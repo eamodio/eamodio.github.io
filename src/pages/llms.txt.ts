@@ -21,7 +21,7 @@ export const GET: APIRoute = async ({ site }) => {
 	const lines: string[] = [
 		'# Eric Amodio',
 		'',
-		`> Creator of GitLens (${gitlens.installs} installs). Former CTO at GitKraken. Former Principal Software Engineer on VS Code at Microsoft. Microsoft MVP (Developer Technologies).`,
+		`> Creator of GitLens (${gitlens.installs} installs). CTO at GitKraken. Former Principal Software Engineer on VS Code at Microsoft. Microsoft MVP (Developer Technologies).`,
 		'',
 		'## Links',
 		'',

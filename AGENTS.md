@@ -6,7 +6,7 @@ This is Eric Amodio's personal website and blog built with **Astro** and **Lit**
 
 ### Key Information
 
-- **Owner**: Eric Amodio (@eamodio) - Software Engineer, Former CTO at GitKraken, creator of GitLens
+- **Owner**: Eric Amodio (@eamodio) - Software Engineer, CTO at GitKraken, creator of GitLens
 - **Framework**: Astro v7+ with static site generation
 - **Components**: Lit web components for interactive elements
 - **Deployment**: GitHub Pages (https://eamodio.github.io/eamodio.github.io/)
