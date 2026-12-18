@@ -56,34 +56,34 @@ export class ThemeToggle extends BaseElement {
 				outline-offset: 4px;
 			}
 			.trigger {
-				width: 44px;
+				width: 40px;
 				height: 44px;
 				display: grid;
 				place-items: center;
-				border: 1px solid var(--line);
+				border: 0;
 				background: transparent;
-				border-radius: 50%;
+				border-radius: 6px;
+				corner-shape: squircle;
+				color: var(--base-text);
 				transition:
 					background 0.2s,
-					border-color 0.2s,
-					box-shadow 0.2s;
+					color 0.2s;
 			}
-			.trigger:hover {
-				background: var(--background-secondary);
-				border-color: var(--base-accent);
-				box-shadow: 0 0 16px color-mix(in srgb, var(--base-accent) 14%, transparent);
+			.trigger:hover,
+			.trigger:focus-visible {
+				background: color-mix(in srgb, var(--base-accent) 12%, transparent);
+				color: var(--base-accent);
 			}
 			.trigger[aria-expanded='true'] {
-				border-color: var(--base-accent);
-				background: color-mix(in srgb, var(--base-accent) 14%, var(--base-background));
-				box-shadow: 0 0 20px color-mix(in srgb, var(--base-accent) 24%, transparent);
+				background: color-mix(in srgb, var(--base-accent) 16%, transparent);
+				color: var(--base-accent);
 			}
 			svg {
-				width: 20px;
-				height: 20px;
+				width: 19px;
+				height: 19px;
 			}
 			.theme-icon {
-				color: var(--base-accent);
+				color: currentColor;
 			}
 			.theme-icon .sun,
 			.theme-icon .moon {

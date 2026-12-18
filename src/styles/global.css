@@ -630,6 +630,11 @@ article:focus {
 	align-items: center;
 	gap: 20px;
 }
+.header-controls {
+	display: flex;
+	align-items: center;
+	gap: 0;
+}
 .header-social {
 	display: flex;
 	gap: 4px;
