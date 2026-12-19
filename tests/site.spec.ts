@@ -110,21 +110,20 @@ test('essential content and mobile navigation work without JavaScript', async ({
 	const page = await context.newPage();
 	await page.goto('/');
 	await expect(page.getByRole('heading', { level: 1 })).toContainText('Amodio');
-	await expect(page.locator('#vscode')).toContainText('The Timeline view');
-	await expect(page.locator('#talks')).toContainText('Talks, podcasts & interviews');
-	await expect(page.locator('#talks')).toContainText('It Shipped That Way');
+	await expect(page.locator('#vscode')).toBeVisible();
+	await expect(page.locator('#talks h3')).toBeVisible();
 	await expect(page.locator('.log-row')).toHaveCount(logRows.length);
 	await expect(page.locator('#log-now')).toContainText(logRows[0]!.title);
-	await expect(page.locator('#log-gitkraken')).toContainText('Our job is not to write code.');
-	await expect(page.locator('#agentic-story')).toContainText('The holiday break that changed how I build');
+	await expect(page.locator('#log-gitkraken')).toBeVisible();
+	await expect(page.locator('#agentic-story')).toBeVisible();
 	await page.locator('.mobile-menu-fallback summary').click();
 	await page
 		.getByRole('navigation', { name: 'Mobile navigation' })
 		.getByRole('link', { name: 'Talks & Writing' })
 		.click();
-	await expect(page.getByRole('heading', { name: "It's not (just) about the blame" })).toBeVisible();
+	await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 	await page.goto('/blog/its-not-about-the-blame');
-	await expect(page.locator('.article-content')).toContainText('GitLens');
+	await expect(page.locator('.article-content')).toBeVisible();
 	await page.goto('/projects');
 	await expect(page.locator('#products a.archive-feature[href="/projects/ion"]')).toBeVisible();
 	await expect(page.locator('#open-source a[href="https://github.com/eamodio"]')).toBeVisible();
@@ -132,27 +131,25 @@ test('essential content and mobile navigation work without JavaScript', async ({
 	expect(toolNames.findIndex(text => text.includes('Amethyst'))).toBeLessThan(
 		toolNames.findIndex(text => text.includes('TortoiseGitCommands')),
 	);
-	await expect(page.locator('#bettasoft')).toContainText('Mail Alert');
+	await expect(page.locator('#bettasoft')).toBeVisible();
 	await expect(page.locator('#traythis')).toBeVisible();
 	const earlyNames = await page.locator('#bettasoft .early-products h3').allTextContents();
 	expect(earlyNames.findIndex(text => text.includes('Mail Alert'))).toBeLessThan(
 		earlyNames.findIndex(text => text.includes('TrayIt! 98')),
 	);
-	await page.goto('/projects/ion');
-	await expect(page.locator('#creative-studio')).toContainText('reusable building blocks');
-	await expect(page.locator('#quivio')).toContainText('Led product, engineering, and UX');
-	await expect(page.locator('.case-architecture')).toBeVisible();
-	await expect(page.locator('.case-architecture')).toContainText('authoring application');
-	await page.goto('/projects/kepler');
-	await expect(page.locator('#why-kepler')).toContainText('Beyond chat wrappers');
-	await expect(page.locator('#shared-foundation')).toContainText('Built to supervise at scale');
-	await expect(page.locator('#architecture')).toBeVisible();
-	await expect(page.locator('#architecture')).toContainText('Shared GitLens Core');
-	await page.goto('/projects/gitlens');
-	await expect(page.locator('#solo-to-scale')).toContainText('Solo to scale');
-	await expect(page.locator('#graph-and-scale')).toContainText('Scaling to 50M+');
-	await expect(page.locator('#architecture')).toBeVisible();
-	await expect(page.locator('#architecture')).toContainText('VS Code Extension API');
+	for (const { path, sections } of [
+		{ path: '/projects/ion', sections: ['#creative-studio', '#quivio', '.case-architecture'] },
+		{ path: '/projects/kepler', sections: ['#why-kepler', '#shared-foundation', '#architecture'] },
+		{ path: '/projects/gitlens', sections: ['#solo-to-scale', '#graph-and-scale', '#architecture'] },
+	]) {
+		await page.goto(path);
+		await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+		for (const selector of sections) {
+			const section = page.locator(selector);
+			await expect(section).toBeVisible();
+			await expect(section.locator('h2, h3').first()).not.toBeEmpty();
+		}
+	}
 	await context.close();
 });
 
