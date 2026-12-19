@@ -150,7 +150,7 @@ test('essential content and mobile navigation work without JavaScript', async ({
 	await expect(page.locator('#architecture')).toContainText('Shared GitLens Core');
 	await page.goto('/projects/gitlens');
 	await expect(page.locator('#solo-to-scale')).toContainText('Solo to scale');
-	await expect(page.locator('#graph-and-scale')).toContainText('CTO & the rebuilt graph');
+	await expect(page.locator('#graph-and-scale')).toContainText('Scaling to 50M+');
 	await expect(page.locator('#architecture')).toBeVisible();
 	await expect(page.locator('#architecture')).toContainText('VS Code Extension API');
 	await context.close();
