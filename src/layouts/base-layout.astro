@@ -106,6 +106,20 @@ const personSchema = isHome
       rel="stylesheet"
     />
     <title>{title}</title>
+    <script is:inline>
+      if (location.hostname === 'amod.io' || location.hostname === 'www.amod.io') {
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-28GL6Y2JGH';
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          window.dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+        gtag('config', 'G-28GL6Y2JGH');
+      }
+    </script>
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to main content</a>
