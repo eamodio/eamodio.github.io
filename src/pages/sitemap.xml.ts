@@ -1,7 +1,14 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 
-const STATIC_ROUTES = ['/', '/projects', '/projects/kepler', '/projects/gitlens', '/projects/ion', '/blog'] as const;
+const STATIC_ROUTES = [
+	'/',
+	'/projects/',
+	'/projects/kepler/',
+	'/projects/gitlens/',
+	'/projects/ion/',
+	'/blog/',
+] as const;
 
 function escapeXml(value: string): string {
 	return value
@@ -24,7 +31,7 @@ export const GET: APIRoute = async ({ site }) => {
 		entries.push(`\t<url>\n\t\t<loc>${loc}</loc>\n\t</url>`);
 	}
 	for (const post of posts) {
-		const loc = escapeXml(new URL(`/blog/${post.id}`, base).href);
+		const loc = escapeXml(new URL(`/blog/${post.id}/`, base).href);
 		const lastmod = post.data.pubDate.toISOString().slice(0, 10);
 		entries.push(`\t<url>\n\t\t<loc>${loc}</loc>\n\t\t<lastmod>${lastmod}</lastmod>\n\t</url>`);
 	}
