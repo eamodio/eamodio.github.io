@@ -66,7 +66,7 @@ export const socialLinks: readonly SocialLink[] = [
 ];
 
 export const gitlens = {
-	installs: '50M+',
+	installs: '74M+',
 	url: 'https://www.gitkraken.com/gitlens',
 	source: 'https://github.com/gitkraken/vscode-gitlens',
 };
